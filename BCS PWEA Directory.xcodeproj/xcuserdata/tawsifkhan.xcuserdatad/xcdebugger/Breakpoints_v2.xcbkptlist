@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bucket
+   type = "1"
+   version = "2.0">
+   <Breakpoints>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "BCS PWEA Directory/PhonebookViewController.swift"
+            timestampString = "538054934.457144"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "54"
+            endingLineNumber = "54"
+            landmarkName = "PhonebookViewController"
+            landmarkType = "3">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "BCS PWEA Directory/PhonebookViewController.swift"
+            timestampString = "538054934.4572999"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "18"
+            endingLineNumber = "18"
+            landmarkName = "PhonebookViewController"
+            landmarkType = "3">
+            <Locations>
+               <Location
+                  shouldBeEnabled = "No"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "BCS_PWEA_Directory.PhonebookViewController.alert.getter : Swift.ImplicitlyUnwrappedOptional&lt;__ObjC.UIAlertController&gt;"
+                  moduleName = "BCS PWEA Directory"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/tawsifkhan/Documents/iOSProjects/BCS%20PWEA%20Directory/BCS%20PWEA%20Directory/PhonebookViewController.swift"
+                  timestampString = "534783132.743123"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "16"
+                  endingLineNumber = "16"
+                  offsetFromSymbolStart = "109">
+               </Location>
+               <Location
+                  shouldBeEnabled = "No"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "BCS_PWEA_Directory.PhonebookViewController.alert.setter : Swift.ImplicitlyUnwrappedOptional&lt;__ObjC.UIAlertController&gt;"
+                  moduleName = "BCS PWEA Directory"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/tawsifkhan/Documents/iOSProjects/BCS%20PWEA%20Directory/BCS%20PWEA%20Directory/PhonebookViewController.swift"
+                  timestampString = "534783132.749166"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "16"
+                  endingLineNumber = "16"
+                  offsetFromSymbolStart = "112">
+               </Location>
+               <Location
+                  shouldBeEnabled = "No"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "BCS_PWEA_Directory.PhonebookViewController.init(nibName: Swift.Optional&lt;Swift.String&gt;, bundle: Swift.Optional&lt;__ObjC.Bundle&gt;) -&gt; BCS_PWEA_Directory.PhonebookViewController"
+                  moduleName = "BCS PWEA Directory"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/tawsifkhan/Documents/iOSProjects/BCS%20PWEA%20Directory/BCS%20PWEA%20Directory/PhonebookViewController.swift"
+                  timestampString = "534783132.752768"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "16"
+                  endingLineNumber = "16"
+                  offsetFromSymbolStart = "236">
+               </Location>
+               <Location
+                  shouldBeEnabled = "No"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "BCS_PWEA_Directory.PhonebookViewController.init(coder: __ObjC.NSCoder) -&gt; Swift.Optional&lt;BCS_PWEA_Directory.PhonebookViewController&gt;"
+                  moduleName = "BCS PWEA Directory"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/tawsifkhan/Documents/iOSProjects/BCS%20PWEA%20Directory/BCS%20PWEA%20Directory/PhonebookViewController.swift"
+                  timestampString = "534783132.75615"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "16"
+                  endingLineNumber = "16"
+                  offsetFromSymbolStart = "166">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+   </Breakpoints>
+</Bucket>
