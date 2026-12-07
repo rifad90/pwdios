@@ -14,6 +14,9 @@ class SecondViewController: UIViewController {
     var rnd: Int!
     var num: String!
     
+    @IBOutlet weak var sponsor: UIImageView!
+    @IBOutlet weak var sponsor1: UIImageView!
+    
     @IBOutlet weak var smsMsg: UILabel!
     @IBOutlet weak var messageLabel: UILabel!
     
@@ -35,9 +38,9 @@ class SecondViewController: UIViewController {
             UserDefaults.standard.synchronize()
             var afterLogin = UserDefaults.standard.string(forKey: "afterLogin")
             if afterLogin == "phonebook"{
-                self.performSegue(withIdentifier: "loginToUser", sender: self)
+                self.performSegue(withIdentifier: "loginToUser", sender: nil)
             }else{
-                self.performSegue(withIdentifier: "loginSuccess", sender: self)
+                self.performSegue(withIdentifier: "loginSuccess", sender: nil)
             }
             
         }
@@ -84,6 +87,17 @@ class SecondViewController: UIViewController {
         }
     }
     
+    func updateToken(){
+        
+        
+        
+    }
+    
+    @IBAction func back(_ sender: Any) {
+        
+        dismiss(animated: true, completion: nil)
+        
+    }
     func checkNumber(number: String)-> Bool{
         if let officers = UserDefaults.standard.object(forKey: "Officer") as? Data{
             if let officer_array = NSKeyedUnarchiver.unarchiveObject(with: officers) as? [Officer]{
@@ -96,6 +110,8 @@ class SecondViewController: UIViewController {
         }
         return false
     }
+    
+    
     
     func showAlertButton() {
         
@@ -115,18 +131,32 @@ class SecondViewController: UIViewController {
         numberTF.text = ""//String(self.rnd)
         numberTF.placeholder = "*****"
         
-        let url = URL(string: "http://www.bcspwea.com.bd/pwd/sms.php?"+getsmsurl(msg: String(self.rnd), number: String(number)))!
-        var request = URLRequest(url: url)
-        request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-        request.httpMethod = "POST"
-        let postString = getsmsurl(msg: String(self.rnd), number: String(number))
-        request.httpBody = postString.data(using: .utf8)
-        print(String(describing: request)+postString)
+        let token = UserDefaults.standard.string(forKey: "token")
+        print(token)
+        let url = URL(string: "http://www.bcspwea.com.bd/pwd/sms.php")
         
-        let task = URLSession.shared.dataTask(with: url) {data, response, error in
-            print("sending sms")
+        let parameters = ["code": String(self.rnd), "number": number, "token":token]
+        
+       
+        let request = NSMutableURLRequest(url: NSURL(string: "http://www.bcspwea.com.bd/pwd/sms.php")! as URL)
+        request.httpMethod = "POST"
+        let postString = "code=\(String(self.rnd))&number=\(number)&token=\(token!)"
+        request.httpBody = postString.data(using: String.Encoding.utf8)
+        
+        let task = URLSession.shared.dataTask(with: request as URLRequest) {
+            data, response, error in
+            
+            if error != nil {
+                return
+            }
+            
+            
+            let responseString = NSString(data: data!, encoding: String.Encoding.utf8.rawValue)
+            print("responseString = \(responseString)")
         }
         task.resume()
+        
+        
         smsMsg.isHidden = false
     }
     
@@ -164,19 +194,63 @@ class SecondViewController: UIViewController {
             smsMsg.isHidden = true
         }
         
+        
+        showSponsor(url: "http://bcspwea.com.bd/pwd/img/fresh.png", img: sponsor)
+        showSponsor(url: "http://bcspwea.com.bd/pwd/img/fresh1.png", img: sponsor1)
+        
     }
     
+    func showSponsor(url: String, img: UIImageView){
+        let catPictureURL = URL(string: url)!
+        
+        // Creating a session object with the default configuration.
+        // You can read more about it here https://developer.apple.com/reference/foundation/urlsessionconfiguration
+        let session = URLSession(configuration: .default)
+        
+        // Define a download task. The download task will download the contents of the URL as a Data object and then you can do what you wish with that data.
+        let downloadPicTask = session.dataTask(with: catPictureURL) { (data, response, error) in
+            // The download has finished.
+            if let e = error {
+                print("Error downloading cat picture: \(e)")
+            } else {
+                // No errors found.
+                // It would be weird if we didn't have a response, so check for that too.
+                if let res = response as? HTTPURLResponse {
+                    print("Downloaded cat picture with response code \(res.statusCode)")
+                    if let imageData = data {
+                        // Finally convert that Data into an image and do what you wish with it.
+                        let image = UIImage(data: imageData)
+                        // Do something with your image.
+                        print(url)
+                        DispatchQueue.main.async {
+                            img.image = image
+                        }
+                    } else {
+                        print("Couldn't get image: Image is nil")
+                    }
+                } else {
+                    print("Couldn't get response code for some reason")
+                }
+            }
+        }
+        
+        downloadPicTask.resume()
+    }
+
     override func viewDidAppear(_ animated: Bool) {
         
         UserDefaults.standard.set(true, forKey: "edit")
         UserDefaults.standard.synchronize()
-        
-        var goHome = UserDefaults.standard.bool(forKey: "goHome")
+        let token = UserDefaults.standard.string(forKey: "token")
+        print(token)
+
+        let goHome = UserDefaults.standard.bool(forKey: "goHome")
         if goHome{
-            
-            tabBarController?.selectedIndex = 0
+            print("go home")
+            //tabBarController?.selectedIndex = 0
             UserDefaults.standard.set(false, forKey: "goHome")
             UserDefaults.standard.synchronize()
+            dismiss(animated: true, completion: nil)
         }
         
         var isLoggedIn = UserDefaults.standard.bool(forKey: "isLoggedIn")
@@ -185,6 +259,7 @@ class SecondViewController: UIViewController {
             tabBarController?.selectedIndex = 0
             UserDefaults.standard.set(false, forKey: "hide")
             UserDefaults.standard.synchronize()
+            dismiss(animated: true, completion: nil)
         }else if isLoggedIn{
             self.performSegue(withIdentifier: "loginSuccess", sender: self)
         }
@@ -206,13 +281,16 @@ class SecondViewController: UIViewController {
         smsMsg.isHidden = true
         
     }
+    
+    
 
     override func viewDidDisappear(_ animated: Bool) {
         flag = false
     }
     
     func getsmsurl(msg: String,number: String)->String{
-        return "code="+msg+"&number="+number;
+        let token = UserDefaults.standard.string(forKey: "token")
+        return "code="+msg+"&number="+number+"&token="//+token;
     }
     
     func application(application: UIApplication, didReceiveRemoteNotification userInfo: [String : AnyObject]){

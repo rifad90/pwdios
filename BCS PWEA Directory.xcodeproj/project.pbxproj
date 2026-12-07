@@ -3,16 +3,32 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 48;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		26218F179FEBF776F3475BCA /* Pods_BCS_PWEA_Directory.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C6079E583FAFD21C532866C /* Pods_BCS_PWEA_Directory.framework */; };
+		D3064EE32359BE9C00D484C6 /* PostNewsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3064EE22359BE9C00D484C6 /* PostNewsViewController.swift */; };
 		D30898B61FDEEEFD00EC3DF5 /* UpdateOfficerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D30898B51FDEEEFD00EC3DF5 /* UpdateOfficerViewController.swift */; };
 		D315294F1FE94E7A00B780A0 /* UserPhonebookViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D315294E1FE94E7A00B780A0 /* UserPhonebookViewController.swift */; };
+		D317640D203AB83600654815 /* File.swift in Sources */ = {isa = PBXBuildFile; fileRef = D317640C203AB83500654815 /* File.swift */; };
+		D327EC642329866000EDE8A1 /* NoticeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D327EC632329866000EDE8A1 /* NoticeViewController.swift */; };
+		D327EC662329874600EDE8A1 /* RequestNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = D327EC652329874600EDE8A1 /* RequestNotice.swift */; };
+		D327EC682329877500EDE8A1 /* Notice.swift in Sources */ = {isa = PBXBuildFile; fileRef = D327EC672329877500EDE8A1 /* Notice.swift */; };
+		D327EC6E2329A17200EDE8A1 /* NoticeTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D327EC6D2329A17200EDE8A1 /* NoticeTableCell.swift */; };
+		D334E71F20DED02200C43E5C /* UIImageView+Download.swift in Sources */ = {isa = PBXBuildFile; fileRef = D334E71E20DED02200C43E5C /* UIImageView+Download.swift */; };
 		D33F666D1FB9F3950067BD93 /* PhonebookViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33F666C1FB9F3950067BD93 /* PhonebookViewController.swift */; };
 		D33F666F1FB9F80C0067BD93 /* CustomCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33F666E1FB9F80C0067BD93 /* CustomCell.swift */; };
+		D35CE881236B351D00027846 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = D35CE880236B351D00027846 /* GoogleService-Info.plist */; };
 		D36813351FDE6207006F76FD /* OfficerDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D36813341FDE6207006F76FD /* OfficerDetailsViewController.swift */; };
+		D369AC112042CA99007CA8D2 /* AllOfficerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D369AC102042CA99007CA8D2 /* AllOfficerViewController.swift */; };
+		D369AC1320431836007CA8D2 /* TempAllViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D369AC1220431836007CA8D2 /* TempAllViewController.swift */; };
 		D3950C2D1FD07CC600F641FF /* UpdateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3950C2C1FD07CC600F641FF /* UpdateViewController.swift */; };
+		D3B8EB0A21D8F40A00754C0A /* SWRevealViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D3B8EB0921D8F40A00754C0A /* SWRevealViewController.m */; };
+		D3C466BA2036C21E0070C4BF /* NetworkCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3C466B92036C21E0070C4BF /* NetworkCheck.swift */; };
+		D3CB9CEC209372810032DCBA /* UserOfficerDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3CB9CEB209372810032DCBA /* UserOfficerDetailsViewController.swift */; };
+		D3D1653321D93AA20053E9D9 /* UserGuideViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D1653221D93AA20053E9D9 /* UserGuideViewController.swift */; };
+		D3D1653521D93EE90053E9D9 /* AboutViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D1653421D93EE90053E9D9 /* AboutViewController.swift */; };
 		D3D858051FB71AAC00C81578 /* Officer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D858041FB71AAC00C81578 /* Officer.swift */; };
 		D3D858071FB71ECE00C81578 /* ResponseData.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D858061FB71ECE00C81578 /* ResponseData.swift */; };
 		D3D858091FB734A600C81578 /* DatabaseHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D858081FB734A600C81578 /* DatabaseHandler.swift */; };
@@ -20,6 +36,8 @@
 		D3D8580D1FB751FC00C81578 /* ReqUrls.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D8580C1FB751FC00C81578 /* ReqUrls.swift */; };
 		D3D8580F1FB756A500C81578 /* Circle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D8580E1FB756A500C81578 /* Circle.swift */; };
 		D3D858111FB7598A00C81578 /* Division.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D858101FB7598A00C81578 /* Division.swift */; };
+		D3E55ACD227A97DE00BE3245 /* LaunchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3E55ACC227A97DE00BE3245 /* LaunchViewController.swift */; };
+		D3F900012C00000100D1A001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D3F900002C00000100D1A001 /* PrivacyInfo.xcprivacy */; };
 		D3FB84691FB6F6A8002275E9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3FB84681FB6F6A8002275E9 /* AppDelegate.swift */; };
 		D3FB846B1FB6F6A8002275E9 /* FirstViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3FB846A1FB6F6A8002275E9 /* FirstViewController.swift */; };
 		D3FB846D1FB6F6A8002275E9 /* SecondViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3FB846C1FB6F6A8002275E9 /* SecondViewController.swift */; };
@@ -28,13 +46,45 @@
 		D3FB84751FB6F6A8002275E9 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D3FB84731FB6F6A8002275E9 /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		D39F59112162A89D00F6260C /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		0C6079E583FAFD21C532866C /* Pods_BCS_PWEA_Directory.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BCS_PWEA_Directory.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		D3064EE22359BE9C00D484C6 /* PostNewsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostNewsViewController.swift; sourceTree = "<group>"; };
 		D30898B51FDEEEFD00EC3DF5 /* UpdateOfficerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateOfficerViewController.swift; sourceTree = "<group>"; };
 		D315294E1FE94E7A00B780A0 /* UserPhonebookViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPhonebookViewController.swift; sourceTree = "<group>"; };
+		D317640C203AB83500654815 /* File.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = File.swift; sourceTree = "<group>"; };
+		D327EC632329866000EDE8A1 /* NoticeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoticeViewController.swift; sourceTree = "<group>"; };
+		D327EC652329874600EDE8A1 /* RequestNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestNotice.swift; sourceTree = "<group>"; };
+		D327EC672329877500EDE8A1 /* Notice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notice.swift; sourceTree = "<group>"; };
+		D327EC6D2329A17200EDE8A1 /* NoticeTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoticeTableCell.swift; sourceTree = "<group>"; };
+		D334E71E20DED02200C43E5C /* UIImageView+Download.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImageView+Download.swift"; sourceTree = "<group>"; };
 		D33F666C1FB9F3950067BD93 /* PhonebookViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhonebookViewController.swift; sourceTree = "<group>"; };
 		D33F666E1FB9F80C0067BD93 /* CustomCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCell.swift; sourceTree = "<group>"; };
+		D35CE880236B351D00027846 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		D36813341FDE6207006F76FD /* OfficerDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfficerDetailsViewController.swift; sourceTree = "<group>"; };
+		D369AC102042CA99007CA8D2 /* AllOfficerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllOfficerViewController.swift; sourceTree = "<group>"; };
+		D369AC1220431836007CA8D2 /* TempAllViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempAllViewController.swift; sourceTree = "<group>"; };
 		D3950C2C1FD07CC600F641FF /* UpdateViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateViewController.swift; sourceTree = "<group>"; };
+		D3A4B483230892A8008A7785 /* BCS PWEA Directory.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "BCS PWEA Directory.entitlements"; sourceTree = "<group>"; };
+		D3B8EB0721D8F40800754C0A /* BCS PWEA Directory-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "BCS PWEA Directory-Bridging-Header.h"; sourceTree = "<group>"; };
+		D3B8EB0821D8F40900754C0A /* SWRevealViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SWRevealViewController.h; sourceTree = "<group>"; };
+		D3B8EB0921D8F40A00754C0A /* SWRevealViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SWRevealViewController.m; sourceTree = "<group>"; };
+		D3C466B92036C21E0070C4BF /* NetworkCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkCheck.swift; sourceTree = "<group>"; };
+		D3CB9CEB209372810032DCBA /* UserOfficerDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserOfficerDetailsViewController.swift; sourceTree = "<group>"; };
+		D3D1653221D93AA20053E9D9 /* UserGuideViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserGuideViewController.swift; sourceTree = "<group>"; };
+		D3D1653421D93EE90053E9D9 /* AboutViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutViewController.swift; sourceTree = "<group>"; };
 		D3D858041FB71AAC00C81578 /* Officer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Officer.swift; sourceTree = "<group>"; };
 		D3D858061FB71ECE00C81578 /* ResponseData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResponseData.swift; sourceTree = "<group>"; };
 		D3D858081FB734A600C81578 /* DatabaseHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseHandler.swift; sourceTree = "<group>"; };
@@ -42,14 +92,18 @@
 		D3D8580C1FB751FC00C81578 /* ReqUrls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReqUrls.swift; sourceTree = "<group>"; };
 		D3D8580E1FB756A500C81578 /* Circle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Circle.swift; sourceTree = "<group>"; };
 		D3D858101FB7598A00C81578 /* Division.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Division.swift; sourceTree = "<group>"; };
+		D3E55ACC227A97DE00BE3245 /* LaunchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchViewController.swift; sourceTree = "<group>"; };
+		D3F900002C00000100D1A001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		D3FB84651FB6F6A8002275E9 /* BCS PWEA Directory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BCS PWEA Directory.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D3FB84681FB6F6A8002275E9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D3FB846A1FB6F6A8002275E9 /* FirstViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstViewController.swift; sourceTree = "<group>"; };
 		D3FB846C1FB6F6A8002275E9 /* SecondViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondViewController.swift; sourceTree = "<group>"; };
 		D3FB846F1FB6F6A8002275E9 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		D3FB84711FB6F6A8002275E9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D3FB84711FB6F6A8002275E9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = "BCS PWEA Directory/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
 		D3FB84741FB6F6A8002275E9 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		D3FB84761FB6F6A8002275E9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E65EE9526B40B80A2A4AB2AF /* Pods-BCS PWEA Directory.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BCS PWEA Directory.release.xcconfig"; path = "Target Support Files/Pods-BCS PWEA Directory/Pods-BCS PWEA Directory.release.xcconfig"; sourceTree = "<group>"; };
+		FD147C7BE6AEFB54CD484E04 /* Pods-BCS PWEA Directory.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BCS PWEA Directory.debug.xcconfig"; path = "Target Support Files/Pods-BCS PWEA Directory/Pods-BCS PWEA Directory.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -57,12 +111,38 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				26218F179FEBF776F3475BCA /* Pods_BCS_PWEA_Directory.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		523D4250D78194B74F6A336E /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				FD147C7BE6AEFB54CD484E04 /* Pods-BCS PWEA Directory.debug.xcconfig */,
+				E65EE9526B40B80A2A4AB2AF /* Pods-BCS PWEA Directory.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		6DA899E8F9B5E3A636A9A1E5 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0C6079E583FAFD21C532866C /* Pods_BCS_PWEA_Directory.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D334E71D20DECFF500C43E5C /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				D334E71E20DED02200C43E5C /* UIImageView+Download.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
 		D3D858031FB719EC00C81578 /* Model */ = {
 			isa = PBXGroup;
 			children = (
@@ -72,6 +152,8 @@
 				D3D8580C1FB751FC00C81578 /* ReqUrls.swift */,
 				D3D8580E1FB756A500C81578 /* Circle.swift */,
 				D3D858101FB7598A00C81578 /* Division.swift */,
+				D327EC652329874600EDE8A1 /* RequestNotice.swift */,
+				D327EC672329877500EDE8A1 /* Notice.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -81,6 +163,8 @@
 			children = (
 				D3FB84671FB6F6A8002275E9 /* BCS PWEA Directory */,
 				D3FB84661FB6F6A8002275E9 /* Products */,
+				523D4250D78194B74F6A336E /* Pods */,
+				6DA899E8F9B5E3A636A9A1E5 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -95,6 +179,9 @@
 		D3FB84671FB6F6A8002275E9 /* BCS PWEA Directory */ = {
 			isa = PBXGroup;
 			children = (
+				D35CE880236B351D00027846 /* GoogleService-Info.plist */,
+				D3A4B483230892A8008A7785 /* BCS PWEA Directory.entitlements */,
+				D334E71D20DECFF500C43E5C /* Extensions */,
 				D3D858031FB719EC00C81578 /* Model */,
 				D3FB84681FB6F6A8002275E9 /* AppDelegate.swift */,
 				D3FB846A1FB6F6A8002275E9 /* FirstViewController.swift */,
@@ -102,14 +189,29 @@
 				D3FB846E1FB6F6A8002275E9 /* Main.storyboard */,
 				D3FB84711FB6F6A8002275E9 /* Assets.xcassets */,
 				D3FB84731FB6F6A8002275E9 /* LaunchScreen.storyboard */,
+				D3F900002C00000100D1A001 /* PrivacyInfo.xcprivacy */,
 				D3FB84761FB6F6A8002275E9 /* Info.plist */,
 				D3D858081FB734A600C81578 /* DatabaseHandler.swift */,
 				D33F666C1FB9F3950067BD93 /* PhonebookViewController.swift */,
 				D33F666E1FB9F80C0067BD93 /* CustomCell.swift */,
+				D3B8EB0821D8F40900754C0A /* SWRevealViewController.h */,
+				D3B8EB0921D8F40A00754C0A /* SWRevealViewController.m */,
 				D3950C2C1FD07CC600F641FF /* UpdateViewController.swift */,
 				D36813341FDE6207006F76FD /* OfficerDetailsViewController.swift */,
 				D30898B51FDEEEFD00EC3DF5 /* UpdateOfficerViewController.swift */,
 				D315294E1FE94E7A00B780A0 /* UserPhonebookViewController.swift */,
+				D3C466B92036C21E0070C4BF /* NetworkCheck.swift */,
+				D317640C203AB83500654815 /* File.swift */,
+				D369AC102042CA99007CA8D2 /* AllOfficerViewController.swift */,
+				D369AC1220431836007CA8D2 /* TempAllViewController.swift */,
+				D3CB9CEB209372810032DCBA /* UserOfficerDetailsViewController.swift */,
+				D3B8EB0721D8F40800754C0A /* BCS PWEA Directory-Bridging-Header.h */,
+				D3D1653221D93AA20053E9D9 /* UserGuideViewController.swift */,
+				D3D1653421D93EE90053E9D9 /* AboutViewController.swift */,
+				D3E55ACC227A97DE00BE3245 /* LaunchViewController.swift */,
+				D327EC632329866000EDE8A1 /* NoticeViewController.swift */,
+				D327EC6D2329A17200EDE8A1 /* NoticeTableCell.swift */,
+				D3064EE22359BE9C00D484C6 /* PostNewsViewController.swift */,
 			);
 			path = "BCS PWEA Directory";
 			sourceTree = "<group>";
@@ -121,9 +223,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = D3FB84791FB6F6A8002275E9 /* Build configuration list for PBXNativeTarget "BCS PWEA Directory" */;
 			buildPhases = (
+				F3065B90CB433F42F076637A /* [CP] Check Pods Manifest.lock */,
 				D3FB84611FB6F6A8002275E9 /* Sources */,
 				D3FB84621FB6F6A8002275E9 /* Frameworks */,
 				D3FB84631FB6F6A8002275E9 /* Resources */,
+				D39F59112162A89D00F6260C /* Embed Frameworks */,
+				8767AE78974628F00ADE4D56 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -140,13 +245,23 @@
 		D3FB845D1FB6F6A8002275E9 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				BuildIndependentTargetsInParallel = YES;
 				LastSwiftUpdateCheck = 0910;
-				LastUpgradeCheck = 0910;
+				LastUpgradeCheck = 2720;
 				ORGANIZATIONNAME = PWEA;
 				TargetAttributes = {
 					D3FB84641FB6F6A8002275E9 = {
 						CreatedOnToolsVersion = 9.1;
+						LastSwiftMigration = 1010;
 						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.BackgroundModes = {
+								enabled = 1;
+							};
+							com.apple.Push = {
+								enabled = 1;
+							};
+						};
 					};
 				};
 			};
@@ -173,7 +288,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D3F900012C00000100D1A001 /* PrivacyInfo.xcprivacy in Resources */,
 				D3FB84751FB6F6A8002275E9 /* LaunchScreen.storyboard in Resources */,
+				D35CE881236B351D00027846 /* GoogleService-Info.plist in Resources */,
 				D3FB84721FB6F6A8002275E9 /* Assets.xcassets in Resources */,
 				D3FB84701FB6F6A8002275E9 /* Main.storyboard in Resources */,
 			);
@@ -181,27 +298,99 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		8767AE78974628F00ADE4D56 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-BCS PWEA Directory/Pods-BCS PWEA Directory-frameworks.sh",
+				"${BUILT_PRODUCTS_DIR}/FirebaseCore/FirebaseCore.framework",
+				"${BUILT_PRODUCTS_DIR}/FirebaseCoreInternal/FirebaseCoreInternal.framework",
+				"${BUILT_PRODUCTS_DIR}/FirebaseInstallations/FirebaseInstallations.framework",
+				"${BUILT_PRODUCTS_DIR}/FirebaseMessaging/FirebaseMessaging.framework",
+				"${BUILT_PRODUCTS_DIR}/GoogleDataTransport/GoogleDataTransport.framework",
+				"${BUILT_PRODUCTS_DIR}/GoogleUtilities/GoogleUtilities.framework",
+				"${BUILT_PRODUCTS_DIR}/PromisesObjC/FBLPromises.framework",
+				"${BUILT_PRODUCTS_DIR}/nanopb/nanopb.framework",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseCore.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseCoreInternal.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseInstallations.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FirebaseMessaging.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/GoogleDataTransport.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/GoogleUtilities.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/FBLPromises.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/nanopb.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-BCS PWEA Directory/Pods-BCS PWEA Directory-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		F3065B90CB433F42F076637A /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-BCS PWEA Directory-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		D3FB84611FB6F6A8002275E9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D327EC6E2329A17200EDE8A1 /* NoticeTableCell.swift in Sources */,
+				D3CB9CEC209372810032DCBA /* UserOfficerDetailsViewController.swift in Sources */,
 				D30898B61FDEEEFD00EC3DF5 /* UpdateOfficerViewController.swift in Sources */,
 				D33F666D1FB9F3950067BD93 /* PhonebookViewController.swift in Sources */,
+				D3B8EB0A21D8F40A00754C0A /* SWRevealViewController.m in Sources */,
 				D3FB846D1FB6F6A8002275E9 /* SecondViewController.swift in Sources */,
+				D327EC662329874600EDE8A1 /* RequestNotice.swift in Sources */,
+				D327EC682329877500EDE8A1 /* Notice.swift in Sources */,
 				D3FB84691FB6F6A8002275E9 /* AppDelegate.swift in Sources */,
 				D3D858111FB7598A00C81578 /* Division.swift in Sources */,
+				D327EC642329866000EDE8A1 /* NoticeViewController.swift in Sources */,
+				D3C466BA2036C21E0070C4BF /* NetworkCheck.swift in Sources */,
 				D3D8580F1FB756A500C81578 /* Circle.swift in Sources */,
+				D317640D203AB83600654815 /* File.swift in Sources */,
+				D369AC1320431836007CA8D2 /* TempAllViewController.swift in Sources */,
+				D3064EE32359BE9C00D484C6 /* PostNewsViewController.swift in Sources */,
 				D3D8580B1FB74F0C00C81578 /* Zone.swift in Sources */,
 				D3D858071FB71ECE00C81578 /* ResponseData.swift in Sources */,
+				D3E55ACD227A97DE00BE3245 /* LaunchViewController.swift in Sources */,
 				D3D858091FB734A600C81578 /* DatabaseHandler.swift in Sources */,
 				D3D858051FB71AAC00C81578 /* Officer.swift in Sources */,
 				D3950C2D1FD07CC600F641FF /* UpdateViewController.swift in Sources */,
 				D36813351FDE6207006F76FD /* OfficerDetailsViewController.swift in Sources */,
 				D3D8580D1FB751FC00C81578 /* ReqUrls.swift in Sources */,
+				D3D1653521D93EE90053E9D9 /* AboutViewController.swift in Sources */,
 				D315294F1FE94E7A00B780A0 /* UserPhonebookViewController.swift in Sources */,
+				D334E71F20DED02200C43E5C /* UIImageView+Download.swift in Sources */,
+				D3D1653321D93AA20053E9D9 /* UserGuideViewController.swift in Sources */,
 				D33F666F1FB9F80C0067BD93 /* CustomCell.swift in Sources */,
 				D3FB846B1FB6F6A8002275E9 /* FirstViewController.swift in Sources */,
+				D369AC112042CA99007CA8D2 /* AllOfficerViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -241,6 +430,7 @@
 				CLANG_WARN_BOOL_CONVERSION = YES;
 				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
@@ -248,19 +438,23 @@
 				CLANG_WARN_INFINITE_RECURSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "iPhone Developer: Tawsif Khan (Z52V8A6P78)";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 8Z8EL6X434;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -275,10 +469,12 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				PROVISIONING_PROFILE = "36a80c0c-bb16-4b6d-8d02-7ac6013c5f2d";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -298,6 +494,7 @@
 				CLANG_WARN_BOOL_CONVERSION = YES;
 				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
 				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
@@ -305,19 +502,24 @@
 				CLANG_WARN_INFINITE_RECURSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "iPhone Developer: Tawsif Khan (Z52V8A6P78)";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 8Z8EL6X434;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -326,27 +528,49 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				MTL_ENABLE_DEBUG_INFO = NO;
+				ONLY_ACTIVE_ARCH = YES;
+				PROVISIONING_PROFILE = "36a80c0c-bb16-4b6d-8d02-7ac6013c5f2d";
 				SDKROOT = iphoneos;
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[arch=*]" = "";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
 		D3FB847A1FB6F6A8002275E9 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = FD147C7BE6AEFB54CD484E04 /* Pods-BCS PWEA Directory.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "BCS PWEA Directory/BCS PWEA Directory.entitlements";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = BV34F4KMNQ;
+				CURRENT_PROJECT_VERSION = 5;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				INFOPLIST_FILE = "BCS PWEA Directory/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 10.3;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.pwea.BCS-PWEA-Directory";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.7;
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.idatlab.BCSPWEADirectory;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ENABLE_BATCH_MODE = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "BCS PWEA Directory/BCS PWEA Directory-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_PRECOMPILE_BRIDGING_HEADER = YES;
 				SWIFT_VERSION = 4.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -354,17 +578,33 @@
 		};
 		D3FB847B1FB6F6A8002275E9 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = E65EE9526B40B80A2A4AB2AF /* Pods-BCS PWEA Directory.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "BCS PWEA Directory/BCS PWEA Directory.entitlements";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = BV34F4KMNQ;
+				CURRENT_PROJECT_VERSION = 5;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				INFOPLIST_FILE = "BCS PWEA Directory/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 10.3;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.pwea.BCS-PWEA-Directory";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.7;
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.idatlab.BCSPWEADirectory;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ENABLE_BATCH_MODE = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "BCS PWEA Directory/BCS PWEA Directory-Bridging-Header.h";
+				SWIFT_PRECOMPILE_BRIDGING_HEADER = YES;
 				SWIFT_VERSION = 4.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};

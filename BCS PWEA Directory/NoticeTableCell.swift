@@ -8,23 +8,20 @@
 
 import UIKit
 
-class NoticeTableCell: UIViewController {
+class NoticeTableCell: UITableViewCell {
 
-    override func viewDidLoad() {
-        super.viewDidLoad()
+    @IBOutlet weak var title: UILabel!
+    @IBOutlet weak var body: UILabel!
+    @IBOutlet weak var mainImg: UIImageView!
 
-        // Do any additional setup after loading the view.
+    
+    override func awakeFromNib() {
+        super.awakeFromNib()
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    func configureCell(title: String,body:String ){
+//                mainImg.image = mainImg
+        self.title.text = title
+        self.body.text = body
     }
-    */
-
 }

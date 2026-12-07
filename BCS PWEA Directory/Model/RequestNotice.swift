@@ -7,3 +7,11 @@
 //
 
 import Foundation
+
+class RequestNotice{
+
+    public var success: Int!
+    public var message: String!
+    public var results = [Officer]()
+    
+}

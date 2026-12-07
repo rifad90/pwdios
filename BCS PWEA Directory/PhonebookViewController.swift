@@ -14,6 +14,13 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
     
 //    @IBOutlet weak var desigDropDown: DropDown!
     
+    @IBOutlet weak var criteriaText: UITextField!
+    
+    @IBOutlet weak var sponsor: UIImageView!
+    @IBOutlet weak var sponsor1: UIImageView!
+    
+    
+    @IBOutlet weak var searchCriteria: UIButton!
     @IBAction func onBackPressed(_ sender: Any) {
         let imageData = NSKeyedArchiver.archivedData(withRootObject: self.images)
         
@@ -23,6 +30,14 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
         UserDefaults.standard.set(true, forKey: "edit")
         UserDefaults.standard.synchronize()
         dismiss(animated: true, completion: nil)
+    }
+    
+    @IBAction func searchByCriteria(_ sender: Any) {
+        
+        
+        self.alert = showPickerInActionSheet(title: "Criteria", tag: 99,btn: searchCriteria,value: selectedCriteria)
+        
+        
     }
     
     @IBAction func showAll(_ sender: Any) {
@@ -42,12 +57,15 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
     var circles = [String]()
     var divisions = [String]()
     var designations = [String]()
+    var criteria = ["Select Criteria", "Officer's Name", "Zone", "Circle", "Division"]
     var images = [Data]()
     
     var designation:String! = ""
     var zone: String! = ""
     var circle: String! = ""
     var division: String! = ""
+    var selectedCriteria: String! = "Select Criteria"
+    
     @IBOutlet weak var designationBtn: UIButton!
     @IBAction func clickDesignation(_ sender: Any) {
         
@@ -69,6 +87,8 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
     @IBAction func clickDivision(_ sender: Any) {
          self.alert = showPickerInActionSheet(title: "Divisions", tag: 4,btn: divisionBtn,value: division)
     }
+    
+    
     
     
     override func viewDidLoad() {
@@ -101,11 +121,85 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
         UserDefaults.standard.set(false, forKey: "edit")
         UserDefaults.standard.synchronize()
         
+        showSponsor(url: "http://bcspwea.com.bd/pwd/img/fresh.png", img: sponsor)
+        showSponsor(url: "http://bcspwea.com.bd/pwd/img/fresh1.png", img: sponsor1)
+        
+        let myColor = UIColor.black
+        criteriaText.layer.borderColor = myColor.cgColor
+        
+        criteriaText.layer.borderWidth = 1.0
         
         //reloadTableData()
     }
     
+    func searchandReload(value: String, position: Int){
+        tmpOfficers = [Officer]()
+        for x in self.officers{
+            if position == 1{
+                if x.Name.lowercased().contains(value.lowercased()){
+                    print(value ," ",position)
+                    tmpOfficers.append(x)
+                }
+            }else if position == 2{
+                if x.Zone.lowercased().contains(value.lowercased()){
+                    tmpOfficers.append(x)
+                }
+            }else if position == 3{
+                if x.Circle.lowercased().contains(value){
+                    tmpOfficers.append(x)
+                }
+            }else if position == 4{
+                if x.Division.lowercased().contains(value){
+                    tmpOfficers.append(x)
+                }
+            }
+        }
+        
+        if tmpOfficers.count == 0{
+            notFound.text = "No data found"
+            notFound.isHidden = false
+        }else{
+            notFound.isHidden = true
+        }
+        self.tablebiew.reloadData()
+    }
     
+    func showSponsor(url: String, img: UIImageView){
+        let catPictureURL = URL(string: url)!
+        
+        // Creating a session object with the default configuration.
+        // You can read more about it here https://developer.apple.com/reference/foundation/urlsessionconfiguration
+        let session = URLSession(configuration: .default)
+        
+        // Define a download task. The download task will download the contents of the URL as a Data object and then you can do what you wish with that data.
+        let downloadPicTask = session.dataTask(with: catPictureURL) { (data, response, error) in
+            // The download has finished.
+            if let e = error {
+                print("Error downloading cat picture: \(e)")
+            } else {
+                // No errors found.
+                // It would be weird if we didn't have a response, so check for that too.
+                if let res = response as? HTTPURLResponse {
+                    print("Downloaded cat picture with response code \(res.statusCode)")
+                    if let imageData = data {
+                        // Finally convert that Data into an image and do what you wish with it.
+                        let image = UIImage(data: imageData)
+                        // Do something with your image.
+                        print(url)
+                        DispatchQueue.main.async {
+                            img.image = image
+                        }
+                    } else {
+                        print("Couldn't get image: Image is nil")
+                    }
+                } else {
+                    print("Couldn't get response code for some reason")
+                }
+            }
+        }
+        
+        downloadPicTask.resume()
+    }
     
     func reloadTableData(){
         
@@ -231,10 +325,12 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
             
         }else if(pickerView.tag == 3){
             return self.circles.count
-        }else{
+        }else if(pickerView.tag == 4){
             return self.divisions.count
-            
+        }else if(pickerView.tag == 99){
+            return self.criteria.count
         }
+        return 0
     }
     
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
@@ -247,10 +343,14 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
             }else if(pickerView.tag == 3){
                 self.circle = circles[row]
                 return self.circle
-            }else{
+            }else if(pickerView.tag == 4){
                 self.division = divisions[row]
                 return self.division
-            }
+        }else if(pickerView.tag == 99){
+            self.selectedCriteria = criteria[row]
+            return self.selectedCriteria
+        }
+        return ""
         
     }
     
@@ -292,7 +392,7 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
                 self.circle = ""
                 circleBtn.setTitle("Select Circle", for: .normal)
             }
-        }else{
+        }else if pickerView.tag == 4{
             if divisions.count > 0{
                 self.division = divisions[row]
                 divisionBtn.setTitle(self.division, for: .normal)
@@ -302,6 +402,17 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
             }
             if row == 0{
                 self.division = ""
+            }
+        }else if pickerView.tag == 99{
+            if criteria.count > 0{
+                self.selectedCriteria = criteria[row]
+                searchCriteria.setTitle(self.selectedCriteria, for: .normal)
+            }else{
+                self.selectedCriteria = ""
+                searchCriteria.setTitle("Select Criteria", for: .normal)
+            }
+            if row == 0{
+                self.selectedCriteria = ""
             }
         }
         
@@ -321,8 +432,10 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
             pickerLabel?.text = zones[row]
         }else if(pickerView.tag == 3){
             pickerLabel?.text = circles[row]
-        }else{
+        }else if(pickerView.tag == 4){
             pickerLabel?.text = divisions[row]
+        }else if(pickerView.tag == 99){
+            pickerLabel?.text = criteria[row]
         }
         
         
@@ -377,9 +490,21 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
                     mpicker.selectRow(0, inComponent: 0, animated: true)
                 }
             }
+        }else if (tag == 99){
+            if(criteria.count > 0){
+                if criteria.contains(self.selectedCriteria){
+                    mpicker.selectRow(criteria.index(of: self.selectedCriteria)!, inComponent: 0, animated: true)
+                }else{
+                    mpicker.selectRow(0, inComponent: 0, animated: true)
+                }
+            }
         }
         alert.addAction(UIAlertAction(title: "Select", style: UIAlertActionStyle.default, handler: {(alert: UIAlertAction!) in
-            self.reloadTableData()
+            if tag == 99{
+                self.searchandReload(value: self.criteriaText.text ?? "", position: self.criteria.index(of: self.selectedCriteria) ?? 0)
+            }else{
+                self.reloadTableData()
+            }
         }))
         alert.addAction(UIAlertAction(title: "Close", style: UIAlertActionStyle.default, handler: {(alert: UIAlertAction!) in
             btn.setTitle(tmpvalue, for: .normal)
@@ -392,6 +517,8 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
                 self.circle = valueText
             }else if tag == 4{
                 self.division = valueText
+            }else if tag == 99{
+                self.selectedCriteria = valueText
             }
             
             self.alert.dismiss(animated: true, completion: nil)
@@ -428,6 +555,7 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if let cell = tableView.dequeueReusableCell(withIdentifier: "CustomCell")
             as? CustomCell{
+            
             var img: UIImage!
             let officer = tmpOfficers[indexPath.row]
             let url = officer.ImageUrl as String

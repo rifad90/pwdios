@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
-    <device id="retina4_7" orientation="portrait">
-        <adaptation id="fullscreen"/>
-    </device>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24765" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
+    <device id="retina6_9" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13527"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24743"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -15,41 +13,52 @@
             <objects>
                 <viewController id="01J-lp-oVM" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="440" height="956"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logo" translatesAutoresizingMaskIntoConstraints="NO" id="taZ-B0-ZaO">
-                                <rect key="frame" x="43" y="185.5" width="288" height="296"/>
+                                <rect key="frame" x="76" y="330" width="288" height="296"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="288" id="Y0G-Ah-aBW"/>
                                     <constraint firstAttribute="height" constant="296" id="fbJ-6E-uf2"/>
                                 </constraints>
                             </imageView>
-                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="fresh" translatesAutoresizingMaskIntoConstraints="NO" id="DxF-yn-wpB">
-                                <rect key="frame" x="69.5" y="590" width="236" height="67"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="67" id="2DZ-GT-HVh"/>
-                                    <constraint firstAttribute="width" constant="236" id="FQf-UO-ReX"/>
-                                </constraints>
-                            </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Powered by - " textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZfB-kP-RTP">
-                                <rect key="frame" x="137.5" y="562.5" width="100.5" height="19.5"/>
+                                <rect key="frame" x="169.66666666666666" y="784" width="100.99999999999997" height="20"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Lha-e4-t3p">
+                                <rect key="frame" x="38" y="821" width="140" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="140" id="d4T-Kd-Tfp"/>
+                                    <constraint firstAttribute="height" constant="50" id="n87-AB-2Wc"/>
+                                </constraints>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="xVN-R1-RU6">
+                                <rect key="frame" x="198" y="821" width="205" height="50"/>
+                            </imageView>
                         </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
-                            <constraint firstItem="DxF-yn-wpB" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="0yG-jx-rgE"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="Lha-e4-t3p" secondAttribute="bottom" constant="17" id="1WX-Qv-wDb"/>
                             <constraint firstItem="taZ-B0-ZaO" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="3jx-8c-6fY"/>
-                            <constraint firstItem="DxF-yn-wpB" firstAttribute="top" secondItem="ZfB-kP-RTP" secondAttribute="bottom" constant="8" id="BXM-QD-AX8"/>
                             <constraint firstItem="ZfB-kP-RTP" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="KKN-Ae-Mh6"/>
+                            <constraint firstItem="Lha-e4-t3p" firstAttribute="bottom" secondItem="xVN-R1-RU6" secondAttribute="bottom" id="LTD-AF-cbq"/>
+                            <constraint firstItem="xVN-R1-RU6" firstAttribute="leading" secondItem="Lha-e4-t3p" secondAttribute="trailing" constant="20" id="NKv-eo-lYb"/>
+                            <constraint firstItem="Lha-e4-t3p" firstAttribute="top" secondItem="xVN-R1-RU6" secondAttribute="top" id="Y1U-lW-WPo"/>
+                            <constraint firstItem="xVN-R1-RU6" firstAttribute="top" secondItem="ZfB-kP-RTP" secondAttribute="bottom" constant="17" id="euu-i6-KCG"/>
                             <constraint firstItem="taZ-B0-ZaO" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="hOb-Ix-v43"/>
-                            <constraint firstAttribute="bottom" secondItem="DxF-yn-wpB" secondAttribute="bottom" constant="10" id="qYR-24-ehf"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="xVN-R1-RU6" secondAttribute="trailing" constant="37" id="lvT-1z-xav"/>
+                            <constraint firstItem="Lha-e4-t3p" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="38" id="sla-73-OBg"/>
                         </constraints>
-                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                     </view>
+                    <connections>
+                        <outlet property="sponsor" destination="Lha-e4-t3p" id="sl4-GG-y8G"/>
+                        <outlet property="sponsor1" destination="xVN-R1-RU6" id="n32-qa-iTh"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -57,7 +66,6 @@
         </scene>
     </scenes>
     <resources>
-        <image name="fresh" width="236" height="67"/>
         <image name="logo" width="288" height="296"/>
     </resources>
 </document>

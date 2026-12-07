@@ -18,8 +18,11 @@ class FirstViewController: UIViewController {
     var circles = [Circle]()
     var divisions = [Division]()
     let urls: ReqUrls? = nil
-    @IBOutlet weak var versionLbl: UILabel!
+    @IBOutlet weak var sponsor: UIImageView!
+    @IBOutlet weak var sponsor1: UIImageView!
     
+    @IBOutlet weak var versionLbl: UILabel!
+    @IBOutlet weak var menuButton: UIBarButtonItem!
     @IBOutlet weak var lastUpdLbl: UILabel!
     @IBAction func clickUsers(_ sender: Any) {
         var isLoggedIn = UserDefaults.standard.bool(forKey: "isLoggedIn")
@@ -32,7 +35,8 @@ class FirstViewController: UIViewController {
 //            var vcs = [UIViewController]()
 //            vcs.append(OfficerDetailsViewController())
 //            vcs.append(SecondViewController())
-            self.tabBarController?.selectedIndex = 1
+//            self.tabBarController?.selectedIndex = 1
+            performSegue(withIdentifier: "toLogin", sender: self)
 //            self.tabBarController?.setViewControllers(vcs, animated: true)
             //performSegue(withIdentifier: "notLoggedIn", sender: self)
         }
@@ -42,13 +46,45 @@ class FirstViewController: UIViewController {
     let circleUrl = "http://bcspwea.com.bd/pwd/circledataretrieve.php"
     let divisionUrl = "http://bcspwea.com.bd/pwd/divisiondataretrieve.php"
     var updateCheckUrl = "http://bcspwea.com.bd/pwd/update_request.php"
+    let adminListUrl = "http://bcspwea.com.bd/pwd/news_admin_list.php"
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        NotificationCenter.default.addObserver(self,
+                                               selector: Selector(("SomeNotificationAct:")),
+                                                         name: NSNotification.Name(rawValue: "SomeNotification"),
+                                                         object: nil)
+        
         UserDefaults.standard.set("", forKey: "ID")
         UserDefaults.standard.synchronize()
+        sideMenu()
+        showSponsor(url: "http://bcspwea.com.bd/pwd/img/fresh.png", img: sponsor)
+        showSponsor(url: "http://bcspwea.com.bd/pwd/img/fresh1.png", img: sponsor1)
+        getAdminList()
+        
+        let token = UserDefaults.standard.string(forKey: "token")
+       // print(token)
+
         
         
+    }
+    
+    func SomeNotificationAct(notification: NSNotification){
+        print("segue method")
+        self.performSegue(withIdentifier: "notice", sender: self)
+        
+    }
+    
+    func sideMenu(){
+        
+        if revealViewController() != nil{
+            menuButton.target = revealViewController()
+            menuButton.action = #selector(SWRevealViewController.revealToggle(_:))
+            revealViewController()?.rearViewRevealWidth = 275
+            
+            view.addGestureRecognizer(self.revealViewController().panGestureRecognizer())
+        }
         
     }
     
@@ -64,11 +100,14 @@ class FirstViewController: UIViewController {
         if isFirstTime(){
             UserDefaults.standard.set(1, forKey: "first")
             UserDefaults.standard.synchronize()
-            self.tabBarController?.selectedIndex = 2
+            
+            performSegue(withIdentifier: "update", sender: self)
         }else{
             checkUpdate()
         }
         UserDefaults.standard.set("profile", forKey: "afterLogin")
+        UserDefaults.standard.synchronize()
+        UserDefaults.standard.set(false, forKey: "hide")
         UserDefaults.standard.synchronize()
     }
     
@@ -79,23 +118,45 @@ class FirstViewController: UIViewController {
         return false
     }
     
-    func updateAlert() {
-        
+    func updateAlert(msg: String, success: Int) {
+        print("Need to update")
         // create the alert
-        let alert = UIAlertController(title: "Update", message: "New Update Available", preferredStyle: UIAlertControllerStyle.alert)
+        let alert = UIAlertController(title: "Update", message: msg, preferredStyle: UIAlertControllerStyle.alert)
         
         // add an action (button)
+        if(success == 1){
         alert.addAction(UIAlertAction(title: "Update", style: UIAlertActionStyle.default, handler: {(alert: UIAlertAction!) in
             //print("update")
             
             UserDefaults.standard.set(1, forKey: "update")
             UserDefaults.standard.synchronize()
-            self.tabBarController?.selectedIndex = 2}))
+            self.moveToUpdate()
+        }))
+        }else if(success == 2){
+            alert.addAction(UIAlertAction(title: "AppStore", style: UIAlertActionStyle.default, handler: {(alert: UIAlertAction!) in
+                //print("update")
+                
+                if let url = URL(string: "itms-apps://itunes.apple.com/app/id1348880808"),
+                    UIApplication.shared.canOpenURL(url){
+                    if #available(iOS 10.0, *) {
+                        UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                    } else {
+                        UIApplication.shared.openURL(url)
+                    }
+                }
+//                UIApplication.shared.openURL(NSURL(string: "itms://itunes.apple.com/de/app/x-gift/id1348880808")! as URL)
+            }))
+        }
         alert.addAction(UIAlertAction(title: "Later", style: UIAlertActionStyle.default, handler: {(alert: UIAlertAction!) in }))
         
         
         // show the alert
         present(alert, animated: true, completion: nil)
+    }
+    
+    func moveToUpdate(){
+        
+        performSegue(withIdentifier: "update", sender: self)
     }
     
     func showAlertButtonTapped() {
@@ -111,14 +172,106 @@ class FirstViewController: UIViewController {
         self.present(alert, animated: true, completion: nil)
     }
     
+    func showSponsor(url: String, img: UIImageView){
+        let catPictureURL = URL(string: url)!
+        
+        // Creating a session object with the default configuration.
+        // You can read more about it here https://developer.apple.com/reference/foundation/urlsessionconfiguration
+        let session = URLSession(configuration: .default)
+        
+        // Define a download task. The download task will download the contents of the URL as a Data object and then you can do what you wish with that data.
+        let downloadPicTask = session.dataTask(with: catPictureURL) { (data, response, error) in
+            // The download has finished.
+            if let e = error {
+                print("Error downloading cat picture: \(e)")
+            } else {
+                // No errors found.
+                // It would be weird if we didn't have a response, so check for that too.
+                if let res = response as? HTTPURLResponse {
+                    print("Downloaded cat picture with response code \(res.statusCode)")
+                    if let imageData = data {
+                        // Finally convert that Data into an image and do what you wish with it.
+                        let image = UIImage(data: imageData)
+                        // Do something with your image.
+                        print(url)
+                        DispatchQueue.main.async {
+                            img.image = image
+                        }
+                    } else {
+                        print("Couldn't get image: Image is nil")
+                    }
+                } else {
+                    print("Couldn't get response code for some reason")
+                }
+            }
+        }
+        
+        downloadPicTask.resume()
+    }
+    
 
     
-    func checkUpdate(){
+    func checkUpdate() {
+
+        guard
+            let date = UserDefaults.standard.string(forKey: "date"),
+            let time = UserDefaults.standard.string(forKey: "time")
+        else {
+            print("Missing date/time in UserDefaults")
+            return
+        }
+
         let session = URLSession.shared
-        let updateCheckUrl1 = self.updateCheckUrl + "?date="+UserDefaults.standard.string(forKey: "date")! + "&time=" + UserDefaults.standard.string(forKey: "time")!
-        let url = URL(string: (updateCheckUrl1))!
+
+        let updateCheckUrl1 =
+            self.updateCheckUrl +
+            "?date=\(date)&time=\(time)&version=18"
+
+        guard let url = URL(string: updateCheckUrl1) else {
+            print("Invalid URL")
+            return
+        }
+
         print(updateCheckUrl1)
-//        showlink(url: updateCheckUrl1)
+
+        session.dataTask(with: url) { data, response, error in
+
+            guard let responseData = data else { return }
+
+            do {
+                let json = try JSONSerialization.jsonObject(with: responseData)
+
+                if let dict = json as? NSDictionary,
+                   let res = dict["success"] as? Int {
+
+                    DispatchQueue.main.async {
+
+                        if res == 1 {
+                            if let items = self.tabBarController?.tabBar.items {
+                                items[2].badgeValue = "*"
+                            }
+                            self.updateAlert(msg: "Data Update Available", success: res)
+
+                        } else if res == 2 {
+                            self.updateAlert(msg: "Update your app", success: res)
+                        }
+                    }
+                }
+
+            } catch {
+                print("JSON error:", error)
+            }
+
+        }.resume()
+    }
+    
+    func getAdminList(){
+        
+        let session = URLSession.shared
+        
+        let url = URL(string: (self.adminListUrl))!
+
+        //        showlink(url: updateCheckUrl1)
         session.dataTask(with: url) {(data, response, error) in
             if let responseData = data {
                 do{
@@ -129,14 +282,37 @@ class FirstViewController: UIViewController {
                         if let res = dict["success"] as? Int{
                             print(res)
                             if res == 1{
-                                if let tabItems = self.tabBarController?.tabBar.items as NSArray?
-                            {
-                                // In this case we want to modify the badge number of the third tab:
-                                let tabItem = tabItems[2] as! UITabBarItem
-                                tabItem.badgeValue = "*"
-                            }
-                                self.updateAlert()
-
+                                
+                                if let res = dict["results"] as? NSArray{
+                                    for off in res{
+                                        if let off = off as? NSDictionary{
+                                            let number1 = off.value(forKey: "number1") as! String
+                                            var admins = number1.components(separatedBy: ",")
+                                            var i = 0;
+                                            for admin in admins{
+                                                print(admin)
+                                                UserDefaults.standard.set(admin, forKey: "number"+String(i))
+                                                i += 1
+                                            }
+                                            
+                                            let number2 = off.value(forKey: "number2") as! String
+                                            let number3 = off.value(forKey: "number3") as! String
+                                            let number4 = off.value(forKey: "number4") as! String
+                                            UserDefaults.standard.set(number1, forKey: "number1")
+                                            UserDefaults.standard.set(number1, forKey: "number2")
+                                            UserDefaults.standard.set(number1, forKey: "number3")
+                                            UserDefaults.standard.set(number1, forKey: "number4")
+                                            print(number1)
+                                            print(number2)
+                                            print(number3)
+                                            print(number4)
+                                        }
+                                    }
+                                    UserDefaults.standard.synchronize()
+                                }else{
+                                    print("Failed")
+                                }
+                                
                             }
                         }
                     }
@@ -145,6 +321,7 @@ class FirstViewController: UIViewController {
                 }
             }
             }.resume()
+        
     }
     
     

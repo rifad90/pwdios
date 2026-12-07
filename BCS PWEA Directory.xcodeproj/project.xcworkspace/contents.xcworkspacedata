@@ -2,6 +2,6 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "self:BCS PWEA Directory.xcodeproj">
+      location = "self:../BCS PWEA Directory/AppIcon.imageset">
    </FileRef>
 </Workspace>

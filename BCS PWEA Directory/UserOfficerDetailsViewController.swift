@@ -10,6 +10,9 @@ import UIKit
 
 class UserOfficerDetailsViewController: UIViewController {
     
+    @IBOutlet weak var sponsor: UIImageView!
+    @IBOutlet weak var sponsor1: UIImageView!
+    
     @IBOutlet weak var emailBtn: UIButton!
     @IBOutlet weak var callOffiMob: UIButton!
     
@@ -121,6 +124,10 @@ class UserOfficerDetailsViewController: UIViewController {
             homedisView.isHidden = true
             bloodView.isHidden = true
         }
+        
+        showSponsor(url: "http://bcspwea.com.bd/pwd/img/fresh.png", img: sponsor)
+        showSponsor(url: "http://bcspwea.com.bd/pwd/img/fresh1.png", img: sponsor1)
+        
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -135,6 +142,44 @@ class UserOfficerDetailsViewController: UIViewController {
         officer = getOfficerByID(id: ID) as Officer
         setValueToLbl(officer: officer!)
     }
+    
+    func showSponsor(url: String, img: UIImageView){
+        let catPictureURL = URL(string: url)!
+        
+        // Creating a session object with the default configuration.
+        // You can read more about it here https://developer.apple.com/reference/foundation/urlsessionconfiguration
+        let session = URLSession(configuration: .default)
+        
+        // Define a download task. The download task will download the contents of the URL as a Data object and then you can do what you wish with that data.
+        let downloadPicTask = session.dataTask(with: catPictureURL) { (data, response, error) in
+            // The download has finished.
+            if let e = error {
+                print("Error downloading cat picture: \(e)")
+            } else {
+                // No errors found.
+                // It would be weird if we didn't have a response, so check for that too.
+                if let res = response as? HTTPURLResponse {
+                    print("Downloaded cat picture with response code \(res.statusCode)")
+                    if let imageData = data {
+                        // Finally convert that Data into an image and do what you wish with it.
+                        let image = UIImage(data: imageData)
+                        // Do something with your image.
+                        print(url)
+                        DispatchQueue.main.async {
+                            img.image = image
+                        }
+                    } else {
+                        print("Couldn't get image: Image is nil")
+                    }
+                } else {
+                    print("Couldn't get response code for some reason")
+                }
+            }
+        }
+        
+        downloadPicTask.resume()
+    }
+    
     
     override func viewWillDisappear(_ animated: Bool) {
         UserDefaults.standard.set("", forKey: "ID")
