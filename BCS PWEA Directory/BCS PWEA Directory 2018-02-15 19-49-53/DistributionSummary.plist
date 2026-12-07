@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BCS PWEA Directory.ipa</key>
+	<array>
+		<dict>
+			<key>architectures</key>
+			<array>
+				<string>armv7</string>
+				<string>arm64</string>
+			</array>
+			<key>certificate</key>
+			<dict>
+				<key>SHA1</key>
+				<string>51B7616125A5CFD6E400D5B294453A2245BE9481</string>
+				<key>dateExpires</key>
+				<string>13/02/2019</string>
+				<key>type</key>
+				<string>iOS Distribution</string>
+			</dict>
+			<key>entitlements</key>
+			<dict>
+				<key>application-identifier</key>
+				<string>8Z8EL6X434.com.idatlab.BCSPWEADirectory</string>
+				<key>com.apple.developer.team-identifier</key>
+				<string>8Z8EL6X434</string>
+				<key>get-task-allow</key>
+				<false/>
+				<key>keychain-access-groups</key>
+				<array>
+					<string>8Z8EL6X434.com.idatlab.BCSPWEADirectory</string>
+				</array>
+			</dict>
+			<key>name</key>
+			<string>BCS PWEA Directory.app</string>
+			<key>profile</key>
+			<dict>
+				<key>UUID</key>
+				<string>49b1b876-9a13-4a84-9549-36f6d814fb15</string>
+				<key>name</key>
+				<string>iOS Team Ad Hoc Provisioning Profile: com.idatlab.BCSPWEADirectory</string>
+			</dict>
+			<key>team</key>
+			<dict>
+				<key>id</key>
+				<string>8Z8EL6X434</string>
+				<key>name</key>
+				<string>Tawsif Khan</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

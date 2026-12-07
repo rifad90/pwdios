@@ -10,10 +10,27 @@ import UIKit
 
 class PhonebookViewController: UIViewController, UITableViewDataSource, UITableViewDelegate, UIPickerViewDataSource,UIPickerViewDelegate, UITextFieldDelegate{
     
+//    let dropDown : DropDown!
+    
+//    @IBOutlet weak var desigDropDown: DropDown!
+    
     @IBAction func onBackPressed(_ sender: Any) {
+        let imageData = NSKeyedArchiver.archivedData(withRootObject: self.images)
+        
+        UserDefaults.standard.set(imageData, forKey: "images")
+        UserDefaults.standard.synchronize()
+        
+        UserDefaults.standard.set(true, forKey: "edit")
+        UserDefaults.standard.synchronize()
         dismiss(animated: true, completion: nil)
     }
     
+    @IBAction func showAll(_ sender: Any) {
+        self.tmpOfficers = self.officers
+        notFound.isHidden = true
+        self.tablebiew.reloadData()
+    }
+    @IBOutlet weak var notFound: UILabel!
     
     @IBOutlet weak var tablebiew: UITableView!
     
@@ -25,6 +42,7 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
     var circles = [String]()
     var divisions = [String]()
     var designations = [String]()
+    var images = [Data]()
     
     var designation:String! = ""
     var zone: String! = ""
@@ -33,33 +51,44 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
     @IBOutlet weak var designationBtn: UIButton!
     @IBAction func clickDesignation(_ sender: Any) {
         
-        self.alert = showPickerInActionSheet(title: "Designations", tag: 1)
+        self.alert = showPickerInActionSheet(title: "Designations", tag: 1,btn: designationBtn,value: designation)
         
     }
     
     @IBOutlet weak var zoneBtn: UIButton!
     @IBAction func clickZone(_ sender: Any) {
-         self.alert = showPickerInActionSheet(title: "Zones", tag: 2)
+         self.alert = showPickerInActionSheet(title: "Zones", tag: 2,btn: zoneBtn,value: zone)
     }
     
     @IBOutlet weak var circleBtn: UIButton!
     @IBAction func clickCircle(_ sender: Any) {
-         self.alert = showPickerInActionSheet(title: "Circles", tag: 3)
+         self.alert = showPickerInActionSheet(title: "Circles", tag: 3, btn: circleBtn,value: circle)
     }
     
     @IBOutlet weak var divisionBtn: UIButton!
     @IBAction func clickDivision(_ sender: Any) {
-         self.alert = showPickerInActionSheet(title: "Divisions", tag: 4)
+         self.alert = showPickerInActionSheet(title: "Divisions", tag: 4,btn: divisionBtn,value: division)
     }
     
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        notFound.text = "Search information"
         
+//        dropDown.anchorView = desigDropDown // UIView or UIBarButtonItem
+
         
         tablebiew.delegate = self
         tablebiew.dataSource = self
         
+        zoneBtn.layer.borderWidth = 1
+        zoneBtn.layer.borderColor = UIColor.gray.cgColor
+        designationBtn.layer.borderWidth = 1
+        designationBtn.layer.borderColor = UIColor.gray.cgColor
+        circleBtn.layer.borderWidth = 1
+        circleBtn.layer.borderColor = UIColor.gray.cgColor
+        divisionBtn.layer.borderWidth = 1
+        divisionBtn.layer.borderColor = UIColor.gray.cgColor
       
         getOfficers()
         getDesignations()
@@ -67,19 +96,61 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
         getCircles()
         getDivisions()
         
+        UserDefaults.standard.set("viewer", forKey: "type")
+        UserDefaults.standard.synchronize()
+        UserDefaults.standard.set(false, forKey: "edit")
+        UserDefaults.standard.synchronize()
+        
+        
         //reloadTableData()
     }
     
     
     
     func reloadTableData(){
-        tmpOfficers.removeAll()
+        
+        tmpOfficers = [Officer]()
         for x in self.officers{
-            if x.Designation == self.designation && x.Zone == self.zone && x.Circle == self.circle && x.Division == self.division{
-                tmpOfficers.append(x)
+            
+            if x.Name != "" && x.Zone != ""{
+            
+            if self.division == "" && self.circle == "" && self.zone == ""{
+                if x.Designation == self.designation{
+                    tmpOfficers.append(x)
+                }
+            }else if self.division == "" && self.circle == "" && self.designation == ""{
+                if x.Zone == self.zone{
+                    tmpOfficers.append(x)
+                }
+            }else if self.division == "" && self.designation == "" {
+                if x.Circle == self.circle && x.Zone == self.zone{
+                    tmpOfficers.append(x)
+                }
+            }else if self.division == "" && self.circle == "" {
+                if x.Designation == self.designation && x.Zone == self.zone{
+                    tmpOfficers.append(x)
+                }
+            }else if self.division == "" {
+                if x.Designation == self.designation && x.Zone == self.zone && self.circle == x.Circle {
+                    tmpOfficers.append(x)
+                }
+            }else if self.designation == ""{
+                if x.Division == self.division && x.Zone == self.zone && self.circle == x.Circle {
+                    tmpOfficers.append(x)
+                }
+            }else{
+                if x.Division == self.division && x.Zone == self.zone && self.circle == x.Circle && x.Designation == self.designation{
+                    tmpOfficers.append(x)
+                }
+            }
             }
         }
-        
+        if tmpOfficers.count == 0{
+            notFound.text = "No data found"
+            notFound.isHidden = false
+        }else{
+            notFound.isHidden = true
+        }
         self.tablebiew.reloadData()
     }
     
@@ -87,20 +158,28 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
         if let officers = UserDefaults.standard.object(forKey: "Officer") as? Data{
             if let officer_array = NSKeyedUnarchiver.unarchiveObject(with: officers) as? [Officer]{
                 self.officers = officer_array
-                self.tmpOfficers = officer_array
+//                self.tmpOfficers = officer_array
             }
         }
+        
+        if let images = UserDefaults.standard.object(forKey: "images") as? Data{
+            if let image_array = NSKeyedUnarchiver.unarchiveObject(with: images) as? [Data]{
+                self.images = image_array
+                print("images found")
+                //                self.tmpOfficers = officer_array
+            }
+        }
+
+        
     }
     
     func getDesignations(){
-        for officer in self.officers{
-            if !designations.contains(officer.Designation){
-                designations.append(officer.Designation)
-            }
-        }
+        designations = ["Select Designation","Chief Engineer", "Additional Chief Engineer", "Superintending Engineer", "Executive Engineer", "Sub-Divisional Engineer", "Assistant Engineer"]
+        
     }
     
     func getZone(){
+        zones.append("Select Zone")
         if let officers = UserDefaults.standard.object(forKey: "Zone") as? Data{
             if let officer_array = NSKeyedUnarchiver.unarchiveObject(with: officers) as? [Zone]{
                 for zone in officer_array{
@@ -112,11 +191,14 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
     
     func getCircles(){
         circles.removeAll()
+        circles.append("Select Circle")
         if let officers = UserDefaults.standard.object(forKey: "Circle") as? Data{
             if let officer_array = NSKeyedUnarchiver.unarchiveObject(with: officers) as? [Circle]{
                 for circle in officer_array{
                     if circle.Circle_Zone == self.zone{
-                        self.circles.append(circle.Circle_Name)
+                        if !self.circles.contains(circle.Circle_Name){
+                            self.circles.append(circle.Circle_Name)
+                        }
                     }
                 }
             }
@@ -125,11 +207,12 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
     
     func getDivisions(){
         divisions.removeAll()
+        divisions.append("Select Division")
         if let officers = UserDefaults.standard.object(forKey: "Division") as? Data{
             if let officer_array = NSKeyedUnarchiver.unarchiveObject(with: officers) as? [Division]{
                 for division in officer_array{
-                    if division.Division_Circle == self.circle{
-                        print(division.Division_Name)
+                    if division.Division_Circle == self.circle && !divisions.contains(division.Division_Name){
+                        //print(division.Division_Name)
                         self.divisions.append(division.Division_Name)
                     }
                 }
@@ -152,7 +235,6 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
             return self.divisions.count
             
         }
-        return 0
     }
     
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
@@ -170,8 +252,9 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
                 return self.division
             }
         
-        return "";
     }
+    
+    
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
         if pickerView.tag == 1{
@@ -179,21 +262,35 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
             self.designation = designations[row]
             designationBtn.setTitle(self.designation, for: .normal)
             getZone()
-            //                self.designationPicker.reloadComponent(1)
+            if row == 0{
+                self.designation = ""
+            }
         }else if pickerView.tag == 2{
             self.zone = zones[row]
             zoneBtn.setTitle(self.zone, for: .normal)
+            circleBtn.setTitle(circles[0], for: .normal)
+            
+            self.division = ""
+            divisionBtn.setTitle("Select division", for: .normal)
+            self.circle = ""
+            circleBtn.setTitle("Select Circle", for: .normal)
             getCircles()
-            //                self.zonePicker.reloadComponent(0)
+            getDivisions()
+            if row == 0{
+                self.zone = ""
+            }
         }else if pickerView.tag == 3{
             if circles.count > 0{
                 self.circle = circles[row]
                 circleBtn.setTitle(self.circle, for: .normal)
+                divisionBtn.setTitle(divisions[0], for: .normal)
                 getDivisions()
-                //                self.zonePicker.reloadComponent(1)
+                if row == 0{
+                    self.circle = ""
+                }
             }else{
                 self.circle = ""
-                circleBtn.setTitle("Select zone", for: .normal)
+                circleBtn.setTitle("Select Circle", for: .normal)
             }
         }else{
             if divisions.count > 0{
@@ -203,43 +300,123 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
                 self.division = ""
                 divisionBtn.setTitle("Select division", for: .normal)
             }
+            if row == 0{
+                self.division = ""
+            }
         }
-        self.alert.dismiss(animated: true, completion: nil)
-        reloadTableData()
+        
+    }
+     
+    
+    func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView {
+        var pickerLabel: UILabel? = (view as? UILabel)
+        if pickerLabel == nil {
+            pickerLabel = UILabel()
+            pickerLabel?.font = UIFont(name: "Arial", size: 15)
+            pickerLabel?.textAlignment = .left
+        }
+        if pickerView.tag == 1{
+            pickerLabel?.text = designations[row]
+        }else if pickerView.tag == 2{
+            pickerLabel?.text = zones[row]
+        }else if(pickerView.tag == 3){
+            pickerLabel?.text = circles[row]
+        }else{
+            pickerLabel?.text = divisions[row]
+        }
+        
+        
+        pickerLabel?.textColor = UIColor.blue
+        
+        return pickerLabel!
     }
     
     
     
-    func showPickerInActionSheet(title: String, tag: Int) -> UIAlertController{
+    func showPickerInActionSheet(title: String, tag: Int, btn: UIButton,value: String) -> UIAlertController{
         
         let title = title
         let message = "";
-        let alert = UIAlertController(title: title, message: message, preferredStyle: UIAlertControllerStyle.actionSheet);
-        alert.isModalInPopover = false;
-        
-        
-        let pickerFrame: CGRect = CGRect(x: 10, y: 10, width: 270, height: 200);
+        let alert = UIAlertController(title: title, message: message, preferredStyle: UIAlertControllerStyle.alert);
+        alert.isModalInPopover = false
+        var tmpvalue = btn.titleLabel?.text
+        var valueText = value
+        let pickerFrame: CGRect = CGRect(x: 10, y: 10, width: 270, height: 180);
         
         
         let mpicker: UIPickerView = UIPickerView(frame: pickerFrame);
         mpicker.tag = tag
+        
         mpicker.delegate = self
         mpicker.dataSource = self
-        
-        
+        if(tag == 1){
+            if designations.contains(self.designation){
+                mpicker.selectRow(designations.index(of: self.designation)!, inComponent: 0, animated: true)
+            }else{
+                mpicker.selectRow(0, inComponent: 0, animated: true)
+            }
+        }else if (tag == 2){
+            if zones.contains(self.zone){
+                mpicker.selectRow(zones.index(of: self.zone)!, inComponent: 0, animated: true)
+            }else{
+                mpicker.selectRow(0, inComponent: 0, animated: true)
+            }
+        }else if(tag == 3){
+            if(circles.count > 0 ){
+                if circles.contains(self.circle){
+                    mpicker.selectRow(circles.index(of: self.circle)!, inComponent: 0, animated: true)
+                }else{
+                    mpicker.selectRow(0, inComponent: 0, animated: true)
+                }
+            }
+        }else if (tag == 4){
+            if(divisions.count > 0){
+                if divisions.contains(self.division){
+                    mpicker.selectRow(divisions.index(of: self.division)!, inComponent: 0, animated: true)
+                }else{
+                    mpicker.selectRow(0, inComponent: 0, animated: true)
+                }
+            }
+        }
+        alert.addAction(UIAlertAction(title: "Select", style: UIAlertActionStyle.default, handler: {(alert: UIAlertAction!) in
+            self.reloadTableData()
+        }))
+        alert.addAction(UIAlertAction(title: "Close", style: UIAlertActionStyle.default, handler: {(alert: UIAlertAction!) in
+            btn.setTitle(tmpvalue, for: .normal)
+            
+            if tag == 1{
+                self.designation = valueText
+            }else if tag == 2{
+                self.zone = valueText
+            }else if tag == 3{
+                self.circle = valueText
+            }else if tag == 4{
+                self.division = valueText
+            }
+            
+            self.alert.dismiss(animated: true, completion: nil)
+        }))
         //Add the picker to the alert controller
         alert.view.addSubview(mpicker);
-        var height:NSLayoutConstraint = NSLayoutConstraint(item: alert.view, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1, constant: self.view.frame.height * 0.30)
+        let height:NSLayoutConstraint = NSLayoutConstraint(item: alert.view, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1, constant: self.view.frame.height * 0.40)
         
         alert.view.addConstraint(height)
-        self.present(alert, animated: true, completion: nil);
+        self.present(alert, animated: true) {
+            alert.view.superview?.isUserInteractionEnabled = true
+            alert.view.superview?.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(self.alertControllerBackgroundTapped)))
+        }
         return alert
+    }
+    
+    @objc func alertControllerBackgroundTapped()
+    {
+        self.dismiss(animated: true, completion: nil)
     }
     
     
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let ID  = self.officers[indexPath.row].userId
+        let ID  = self.tmpOfficers[indexPath.row].userId
         
         UserDefaults.standard.set(ID, forKey: "ID")
         UserDefaults.standard.synchronize()
@@ -253,15 +430,48 @@ class PhonebookViewController: UIViewController, UITableViewDataSource, UITableV
             as? CustomCell{
             var img: UIImage!
             let officer = tmpOfficers[indexPath.row]
-            
-            let imgUrl = NSURL(string: officer.Image)!
-            
-            if let data = NSData(contentsOf: imgUrl as URL){
-                img = UIImage(data: data as Data)
+            let url = officer.ImageUrl as String
+
+//            print(url)
+//            let image = self.images[indexPath.row]
+//            if !image.isEmpty{
+//                    img = UIImage(data: image as Data)
+//                print("in")
+//            }else if url != ""{
+//                
+//                if url.contains("h") && !url.contains("\n"){
+//                    print("url" ,url,"end")
+//                    do{
+//                        if  let imgUrl = try NSURL(string: url)! as? URL {
+//                            
+//                                let imData = try NSData(contentsOf: imgUrl as URL)! as Data
+//                            print("in 2")
+//
+//                            images.insert(imData, at: indexPath.row)
+//                            let imageData = UIImagePNGRepresentation(UIImage(data: imData as Data )!)
+//                            img = UIImage(data: imageData!)
+//                        }
+//                    }catch{
+//                        print("error")
+//                    }
+//                }else{
+//                    img = UIImage(named:"man")
+//                }
+//            }else{
+//                img = UIImage(named:"man")
+//            }
+            var val: String!
+            if !officer.Circle.isEmpty{
+                val = officer.Circle
             }else{
-                img = UIImage(named:"joker")
+                val = officer.Zone
             }
-            cell.configureCell(image: img, name: officer.Name, zone: officer.Zone, circle: officer.Designation)
+            if url != "" && url != nil && !url.contains("\n"){
+                cell.mainImg.downloadImageFrom(link: url, contentMode: UIViewContentMode.scaleAspectFit)  //set your image from link array.
+            }else{
+                cell.mainImg.image = UIImage(named: "man")
+            }
+            cell.configureCell( name: officer.Name, zone: val, circle: officer.Designation)
             return cell
         }else{
             return CustomCell()

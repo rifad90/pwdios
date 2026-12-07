@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import SystemConfiguration
 
 
 
@@ -17,13 +18,17 @@ class FirstViewController: UIViewController {
     var circles = [Circle]()
     var divisions = [Division]()
     let urls: ReqUrls? = nil
+    @IBOutlet weak var versionLbl: UILabel!
     
+    @IBOutlet weak var lastUpdLbl: UILabel!
     @IBAction func clickUsers(_ sender: Any) {
         var isLoggedIn = UserDefaults.standard.bool(forKey: "isLoggedIn")
         
         if isLoggedIn{
             performSegue(withIdentifier: "loggedIn", sender: self)
         }else{
+            UserDefaults.standard.set("phonebook", forKey: "afterLogin")
+            UserDefaults.standard.synchronize()
 //            var vcs = [UIViewController]()
 //            vcs.append(OfficerDetailsViewController())
 //            vcs.append(SecondViewController())
@@ -36,22 +41,84 @@ class FirstViewController: UIViewController {
     let zoneData = "http://bcspwea.com.bd/pwd/zonedataretrive.php"
     let circleUrl = "http://bcspwea.com.bd/pwd/circledataretrieve.php"
     let divisionUrl = "http://bcspwea.com.bd/pwd/divisiondataretrieve.php"
-    let updateCheckUrl = "http://bcspwea.com.bd/pwd/update_request.php"
+    var updateCheckUrl = "http://bcspwea.com.bd/pwd/update_request.php"
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        UserDefaults.standard.set("", forKey: "ID")
+        UserDefaults.standard.synchronize()
         
-//        UserDefaults.standard.set(false, forKey: "isLoggedIn")
-//        UserDefaults.standard.synchronize()
         
-        checkUpdate()
         
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        let check = NetworkCheck()
+//        if check.isInternetAvailable(){
+        let versionNumber = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as! String
+        let lstUpld = UserDefaults.standard.object(forKey: "date") as? String
+        versionLbl.text = "Version : " + versionNumber
+        if lstUpld != nil{
+            lastUpdLbl.text = "Last Updated: " + lstUpld!
+        }
+        if isFirstTime(){
+            UserDefaults.standard.set(1, forKey: "first")
+            UserDefaults.standard.synchronize()
+            self.tabBarController?.selectedIndex = 2
+        }else{
+            checkUpdate()
+        }
+        UserDefaults.standard.set("profile", forKey: "afterLogin")
+        UserDefaults.standard.synchronize()
+    }
+    
+    func isFirstTime()->Bool{
+        if UserDefaults.standard.object(forKey: "Officer") as? Data == nil{
+            return true
+        }
+        return false
+    }
+    
+    func updateAlert() {
+        
+        // create the alert
+        let alert = UIAlertController(title: "Update", message: "New Update Available", preferredStyle: UIAlertControllerStyle.alert)
+        
+        // add an action (button)
+        alert.addAction(UIAlertAction(title: "Update", style: UIAlertActionStyle.default, handler: {(alert: UIAlertAction!) in
+            //print("update")
+            
+            UserDefaults.standard.set(1, forKey: "update")
+            UserDefaults.standard.synchronize()
+            self.tabBarController?.selectedIndex = 2}))
+        alert.addAction(UIAlertAction(title: "Later", style: UIAlertActionStyle.default, handler: {(alert: UIAlertAction!) in }))
+        
+        
+        // show the alert
+        present(alert, animated: true, completion: nil)
+    }
+    
+    func showAlertButtonTapped() {
+        
+        // create the alert
+        let alert = UIAlertController(title: "Connection error!!", message: "No Internet Connection", preferredStyle: UIAlertControllerStyle.alert)
+        
+        // add an action (button)
+        alert.addAction(UIAlertAction(title: "OK", style: UIAlertActionStyle.default, handler: nil))
+        
+        
+        // show the alert
+        self.present(alert, animated: true, completion: nil)
+    }
+    
+
+    
     func checkUpdate(){
         let session = URLSession.shared
-        let url = URL(string: (updateCheckUrl))!
-        
+        let updateCheckUrl1 = self.updateCheckUrl + "?date="+UserDefaults.standard.string(forKey: "date")! + "&time=" + UserDefaults.standard.string(forKey: "time")!
+        let url = URL(string: (updateCheckUrl1))!
+        print(updateCheckUrl1)
+//        showlink(url: updateCheckUrl1)
         session.dataTask(with: url) {(data, response, error) in
             if let responseData = data {
                 do{
@@ -60,15 +127,16 @@ class FirstViewController: UIViewController {
                     if let dict = json as? NSDictionary{
                         
                         if let res = dict["success"] as? Int{
-                            
+                            print(res)
                             if res == 1{
-                            if let tabItems = self.tabBarController?.tabBar.items as NSArray!
+                                if let tabItems = self.tabBarController?.tabBar.items as NSArray?
                             {
                                 // In this case we want to modify the badge number of the third tab:
                                 let tabItem = tabItems[2] as! UITabBarItem
                                 tabItem.badgeValue = "*"
-                                
                             }
+                                self.updateAlert()
+
                             }
                         }
                     }
@@ -196,67 +264,7 @@ class FirstViewController: UIViewController {
         zones.append(Zone(Id: zone.value(forKey: "Id") as! String, Zone_Name: zone.value(forKey: "Zone_Name") as! String))
     }
 
-    func getOfficersData(){
-        let officeData = "http://bcspwea.com.bd/pwd/"+"officer_data_retrive.php"
-        let session = URLSession.shared
-        let url = URL(string: (officeData))
-        
-        session.dataTask(with: url!) {(data, response, error) in
-            if let responseData = data {
-                do{
-                    let json = try JSONSerialization.jsonObject(with: responseData, options: JSONSerialization.ReadingOptions.allowFragments)
-                    
-                    if let dict = json as? NSDictionary{
-                        if let res = dict["results"] as? NSArray{
-                            for off in res{
-                                if let off = off as? NSDictionary{
-                                    self.assignOfficersValue(officer:off)
-                                }else{
-                                    print("Not officers")
-                                }
-                            }
-                            
-                            let officerData = NSKeyedArchiver.archivedData(withRootObject: self.officers)
-                            
-                            UserDefaults.standard.set(officerData, forKey: "Officer")
-                            UserDefaults.standard.synchronize()
-                        }else{
-                            print("Failed")
-                        }
-                    }
-                }catch{
-                    print("Could not serialize")
-                }
-            }
-            }.resume()
-    }
-    
-    func assignOfficersValue(officer:NSDictionary){
-        officers.append(Officer(userId: officer.value(forKey: "userId") as! String,
-                SN: officer.value(forKey: "SN") as! String,
-                Name: officer.value(forKey: "Name") as! String,
-                Batch: officer.value( forKey: "Batch") as! String,
-                Designation: officer.value(forKey: "Designation") as! String,
-                Sub_cadre: officer.value(forKey: "Sub_cadre") as! String,
-                Zone: officer.value(forKey: "Zone") as! String,
-                Circle: officer.value(forKey: "Circle") as! String,
-                Division: officer.value(forKey: "Division") as! String,
-                Sub_division: officer.value(forKey: "Sub_division") as! String,
-                DOB: officer.value(forKey: "DOB") as! String,
-                HomeDistrict: officer.value( forKey: "HomeDistrict") as! String,
-                Blood: officer.value(forKey: "Blood") as! String,
-                OfficialEmail: officer.value(forKey: "OfficialEmail") as! String,
-                PersonalEmail: officer.value(forKey: "PersonalEmail") as! String,
-                OffcialNumber: officer.value(forKey: "OffcialNumber") as! String,
-                Fax: officer.value(forKey: "Fax") as! String,
-                OfficialMobileNumber: officer.value(forKey: "OfficialMobileNumber") as! String,
-                PersonalMobile: officer.value(forKey: "PersonalMobile") as! String,
-                Date: officer.value(forKey: "Date") as! String,
-                Image: officer.value(forKey: "Image") as! String,
-                PersonalNumberOfficel: officer.value(forKey: "PersonalNumberOfficel") as! String,
-                Time: officer.value(forKey: "Time") as! String))
-    }
-    
+     
 
 
 }

@@ -10,9 +10,9 @@ import UIKit
 
 class UpdateViewController: UIViewController {
 
-    @IBOutlet weak var loadinglbl: UILabel!
     @IBOutlet weak var updateBtn: UIButton!
-    
+    var loadingalert :  UIAlertController!
+    @IBOutlet weak var loading: UIActivityIndicatorView!
     var officers = [Officer]()
     var zones = [Zone]()
     var circles = [Circle]()
@@ -24,20 +24,82 @@ class UpdateViewController: UIViewController {
     let divisionUrl = "http://bcspwea.com.bd/pwd/divisiondataretrieve.php"
     
     @IBAction func onUpdateClick(_ sender: Any) {
-        hide(view: updateBtn)
-        show(view: loadinglbl)
-        getOfficersData()
-        getZoneData()
-        getCircleData()
-        getDivisionData()
+        let check = NetworkCheck()
+        
+        officers = [Officer]()
+        zones = [Zone]()
+        circles = [Circle]()
+        divisions = [Division]()
+        
+        if check.isInternetAvailable(){
+            hide(view: updateBtn)
+            show(view: loading)
+            getOfficersData()
+            getZoneData()
+            getCircleData()
+            getDivisionData()
+        }else{
+            showAlertButtonTapped()
+        }
         
     }
+    
+    func isFirstTime()->Bool{
+        if UserDefaults.standard.object(forKey: "Officer") as? Data == nil{
+            return true
+        }
+        return false
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        hide(view: loadinglbl)
-        // Do any additional setup after loading the view.
+        hide(view: loading)
+        
+        
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        let check = NetworkCheck()
+        let  isNew = UserDefaults.standard.integer(forKey: "update")
+        
+        if isFirstTime() || isNew == 1{
+            if check.isInternetAvailable(){
+                loadingalert = displaySignUpPendingAlert()
+                hide(view: updateBtn)
+                show(view: loading)
+                getOfficersData()
+                
+            }else{
+                showAlertButtonTapped()
+            }
+        }
+        
     }
 
+    func displaySignUpPendingAlert() -> UIAlertController {
+        //create an alert controller
+        let pending = UIAlertController(title: "    ", message: "\n Please wait \n It may take few minutes.", preferredStyle: .alert)
+        
+        //create an activity indicator
+        let indicator = UIActivityIndicatorView(frame: pending.view.bounds)
+        indicator.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        indicator.color = UIColor.green
+        
+        let text = UILabel()
+        text.text = "Loading, it may take few minutes!!"
+        text.textColor = UIColor.green
+        
+        //add the activity indicator as a subview of the alert controller's view
+        pending.view.addSubview(indicator)
+        pending.view.addSubview(text)
+        
+        indicator.isUserInteractionEnabled = false // required otherwise if there buttons in the UIAlertController you will not be able to press them
+        indicator.startAnimating()
+        
+        self.present(pending, animated: true, completion: nil)
+        
+        return pending
+    }
     
     
     func hide(view : UIView){
@@ -48,10 +110,21 @@ class UpdateViewController: UIViewController {
         view.isHidden = false
     }
 
+    func showAlertButtonTapped() {
+        
+        // create the alert
+        let alert = UIAlertController(title: "No Internet Connection", message: "Make sure your device is connected to the internet", preferredStyle: UIAlertControllerStyle.alert)
+        
+        // add an action (button)
+        alert.addAction(UIAlertAction(title: "OK", style: UIAlertActionStyle.default, handler: nil))
+        
+        // show the alert
+        self.present(alert, animated: true, completion: nil)
+    }
     
     
     func getDivisionData(){
-        
+        print("division")
         let session = URLSession.shared
         let url = URL(string: (divisionUrl))!
         
@@ -74,17 +147,67 @@ class UpdateViewController: UIViewController {
                             
                             UserDefaults.standard.set(divisionData, forKey: "Division")
                             UserDefaults.standard.synchronize()
+                            UserDefaults.standard.set(0, forKey: "update")
+                            UserDefaults.standard.synchronize()
                         }else{
                             print("Failed")
                         }
+                        var today = self.getTodayString()
+                        var date = today.split(separator: " ")
+                        UserDefaults.standard.set(date[0], forKey: "date")
+                        UserDefaults.standard.synchronize()
+                        UserDefaults.standard.set(date[1], forKey: "time")
+                        UserDefaults.standard.synchronize()
+                        if let tabItems = self.tabBarController?.tabBar.items as NSArray?
+                        {
+                            // In this case we want to modify the badge number of the third tab:
+                            let tabItem = tabItems[2] as! UITabBarItem
+                            tabItem.badgeValue = nil
+//                            self.updateAlert()
+                        }
                         self.show(view: self.updateBtn)
-                        self.hide(view: self.loadinglbl)
+                        self.hide(view: self.loading)
+                        if self.loadingalert != nil{
+                           try self.loadingalert.dismiss(animated: true, completion: nil)
+                        }
+                        if UserDefaults.standard.integer(forKey: "first") == 1{
+                        self.tabBarController?.selectedIndex = 0
+                        }
+                        
+                        
                     }
                 }catch{
                     print("Could not serialize")
+                }catch{
+                    print("NUll")
                 }
             }
             }.resume()
+    }
+    
+    
+    func getTodayString() -> String{
+        
+        let date = Date()
+        let calender = Calendar.current
+        let components = calender.dateComponents([.year,.month,.day,.hour,.minute,.second], from: date)
+        
+        let year = components.year
+        let month = components.month
+        let day = components.day
+        var hour = components.hour
+        let minute = components.minute
+        let second = components.second
+        var hourS = ""
+        if hour! < 10{
+             hourS = "0" + String(hour!)
+        }else{
+            hourS = String(hour!)
+        }
+        let today_string = String(year!) + "-" + String(month!) + "-" + String(day!) + " " + (hourS)  + ":" + String(minute!)
+        
+        return today_string
+        
     }
     
     func assignDivisionValue(division:NSDictionary){
@@ -95,6 +218,8 @@ class UpdateViewController: UIViewController {
         
         let session = URLSession.shared
         let url = URL(string: (circleUrl))!
+        
+        print("Circle")
         
         session.dataTask(with: url) {(data, response, error) in
             if let responseData = data {
@@ -114,6 +239,7 @@ class UpdateViewController: UIViewController {
                             
                             UserDefaults.standard.set(circleData, forKey: "Circle")
                             UserDefaults.standard.synchronize()
+                            self.getDivisionData()
                         }else{
                             print("Failed")
                         }
@@ -127,6 +253,8 @@ class UpdateViewController: UIViewController {
     
     func assignCircleValue(circle:NSDictionary){
         circles.append(Circle(Id: circle.value(forKey: "Id") as! String, Circle_Name: circle.value(forKey: "Circle_Name") as! String,Circle_Zone: circle.value(forKey: "Circle_Zone") as! String))
+        print("Circle IN")
+
     }
     
     func getZoneData(){
@@ -153,6 +281,7 @@ class UpdateViewController: UIViewController {
                             
                             UserDefaults.standard.set(zoneData, forKey: "Zone")
                             UserDefaults.standard.synchronize()
+                            self.getCircleData()
                         }else{
                             print("Failed")
                         }
@@ -172,7 +301,6 @@ class UpdateViewController: UIViewController {
         let officeData = "http://bcspwea.com.bd/pwd/"+"officer_data_retrive.php"
         let session = URLSession.shared
         let url = URL(string: (officeData))
-        
         session.dataTask(with: url!) {(data, response, error) in
             if let responseData = data {
                 do{
@@ -182,9 +310,10 @@ class UpdateViewController: UIViewController {
                         if let res = dict["results"] as? NSArray{
                             for off in res{
                                 if let off = off as? NSDictionary{
+                                
                                     self.assignOfficersValue(officer:off)
                                 }else{
-                                    print("Not officers")
+                                    //print("Not officers")
                                 }
                             }
                             
@@ -192,6 +321,8 @@ class UpdateViewController: UIViewController {
                             
                             UserDefaults.standard.set(officerData, forKey: "Officer")
                             UserDefaults.standard.synchronize()
+                            self.getZoneData()
+
                         }else{
                             print("Failed")
                         }
@@ -204,6 +335,21 @@ class UpdateViewController: UIViewController {
     }
     
     func assignOfficersValue(officer:NSDictionary){
+        var data: Data! = Data()
+        let url = officer.value(forKey: "Image") as! String
+        
+//        if url.contains("h") && !url.contains("\n"){
+//            //print("url" ,url,"end")
+//            do{
+//            if  let imgUrl = try NSURL(string: url)! as? URL {
+//
+////                data = try NSData(contentsOf: imgUrl as URL)! as Data
+//    //            imageData = UIImagePNGRepresentation(UIImage(data: data! as Data )!)
+//            }
+//            }catch{
+//                print("error")
+//            }
+//        }
         officers.append(Officer(userId: officer.value(forKey: "userId") as! String,
                                 SN: officer.value(forKey: "SN") as! String,
                                 Name: officer.value(forKey: "Name") as! String,
@@ -224,9 +370,11 @@ class UpdateViewController: UIViewController {
                                 OfficialMobileNumber: officer.value(forKey: "OfficialMobileNumber") as! String,
                                 PersonalMobile: officer.value(forKey: "PersonalMobile") as! String,
                                 Date: officer.value(forKey: "Date") as! String,
-                                Image: officer.value(forKey: "Image") as! String,
+                                Image: data,
                                 PersonalNumberOfficel: officer.value(forKey: "PersonalNumberOfficel") as! String,
-                                Time: officer.value(forKey: "Time") as! String))
+                                Time: officer.value(forKey: "Time") as! String,
+                                UpdateDate: officer.value(forKey: "UpdateDate") as! String,
+                                ImageUrl: url ))
     }
     
 

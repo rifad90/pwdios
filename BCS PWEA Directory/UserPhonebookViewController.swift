@@ -9,11 +9,24 @@
 import UIKit
 
 class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITableViewDelegate, UIPickerViewDataSource,UIPickerViewDelegate, UITextFieldDelegate{
+    @IBAction func showAll(_ sender: Any) {
+        self.tmpOfficers = self.officers
+        notFound.isHidden = true
+        self.tablebiew.reloadData()
+    }
+    @IBOutlet weak var notFound: UILabel!
     
     @IBAction func onBackPressed(_ sender: Any) {
+        
+        UserDefaults.standard.set(true, forKey: "edit")
+        UserDefaults.standard.synchronize()
+        
+        UserDefaults.standard.set(true, forKey: "goHome")
+        UserDefaults.standard.synchronize()
         dismiss(animated: true, completion: nil)
     }
     
+    @IBOutlet weak var recentBtn: UIButton!
     
     @IBOutlet weak var tablebiew: UITableView!
     
@@ -25,7 +38,7 @@ class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITa
     var circles = [String]()
     var divisions = [String]()
     var designations = [String]()
-    var batches = [String]()
+//    var batches = [String]()
     var bloods = [String]()
     
     var designation:String! = ""
@@ -35,44 +48,63 @@ class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITa
     var batch: String! = ""
     var bg: String! = ""
     @IBOutlet weak var designationBtn: UIButton!
+    
+    var batches = ["Select Batch", "1977","1978","1982","BCS-84","BCS-85","15","17","18","21","22","24","27","28","30","31","32","33","34","35","Cadre_in","Dir-Rec"]
+    
     @IBAction func clickDesignation(_ sender: Any) {
         
-        self.alert = showPickerInActionSheet(title: "Designations", tag: 1)
+        self.alert = showPickerInActionSheet(title: "Designations", tag: 1,btn: designationBtn,value:  self.designation)
         
     }
     
     @IBOutlet weak var zoneBtn: UIButton!
     @IBAction func clickZone(_ sender: Any) {
-        self.alert = showPickerInActionSheet(title: "Zones", tag: 2)
+        self.alert = showPickerInActionSheet(title: "Zones", tag: 2,btn: zoneBtn,value: zone)
     }
     
     @IBOutlet weak var circleBtn: UIButton!
     @IBAction func clickCircle(_ sender: Any) {
-        self.alert = showPickerInActionSheet(title: "Circles", tag: 3)
+        self.alert = showPickerInActionSheet(title: "Circles", tag: 3,btn: circleBtn,value: circle)
     }
     
     @IBOutlet weak var divisionBtn: UIButton!
     @IBAction func clickDivision(_ sender: Any) {
-        self.alert = showPickerInActionSheet(title: "Divisions", tag: 4)
+        self.alert = showPickerInActionSheet(title: "Divisions", tag: 4,btn: divisionBtn, value: division)
     }
     
     @IBOutlet weak var batchBtn: UIButton!
     @IBAction func clickBatch(_ sender: Any) {
-        self.alert = showPickerInActionSheet(title: "Batches", tag: 5)
+        self.alert = showPickerInActionSheet(title: "Batches", tag: 5,btn: batchBtn,value: batch)
     }
     
     @IBOutlet weak var bgBtn: UIButton!
     @IBAction func clickBg(_ sender: Any) {
-        self.alert = showPickerInActionSheet(title: "Blood groups", tag: 6)
+        self.alert = showPickerInActionSheet(title: "Blood groups", tag: 6,btn: bgBtn, value: bg)
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        recentBtn.layer.borderWidth = 1
+        recentBtn.layer.borderColor = UIColor.white.cgColor
+        recentBtn.layer.cornerRadius = 3
         
+        zoneBtn.layer.borderWidth = 1
+        zoneBtn.layer.borderColor = UIColor.gray.cgColor
+        designationBtn.layer.borderWidth = 1
+        designationBtn.layer.borderColor = UIColor.gray.cgColor
+        circleBtn.layer.borderWidth = 1
+        circleBtn.layer.borderColor = UIColor.gray.cgColor
+        divisionBtn.layer.borderWidth = 1
+        divisionBtn.layer.borderColor = UIColor.gray.cgColor
+        batchBtn.layer.borderWidth = 1
+        batchBtn.layer.borderColor = UIColor.gray.cgColor
+        bgBtn.layer.borderWidth = 1
+        bgBtn.layer.borderColor = UIColor.gray.cgColor
+        
+        notFound.text = "Search information"
         
         tablebiew.delegate = self
         tablebiew.dataSource = self
-        
         
         getOfficers()
         getDesignations()
@@ -82,17 +114,196 @@ class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITa
         getBatches()
         getBgs()
         
+        UserDefaults.standard.set("user", forKey: "type")
+        UserDefaults.standard.synchronize()
+        
+        UserDefaults.standard.set(false, forKey: "edit")
+        UserDefaults.standard.synchronize()
         //reloadTableData()
     }
     
     
     
     func reloadTableData(){
-        tmpOfficers.removeAll()
+        tmpOfficers = [Officer]()
+        
         for x in self.officers{
-            if x.Designation == self.designation && x.Zone == self.zone && x.Circle == self.circle && (x.Division == self.division || x.Division == "" || self.division == ""){
-                tmpOfficers.append(x)
+//            if x.Designation == self.designation && x.Zone == self.zone && x.Circle == self.circle && (x.Division == self.division || x.Division == "" || self.division == ""){
+//                tmpOfficers.append(x)
+//            }
+            
+            if self.designation == "" && self.division == "" && self.circle == "" && self.zone == "" && self.bg == ""{
+                if x.Batch == self.batch{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
             }
+            if self.designation == "" && self.division == "" && self.circle == "" && self.zone == "" && self.batch == ""{
+                if x.Blood == self.bg{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.designation == "" && self.division == "" && self.circle == "" && self.zone == ""{
+                if x.Blood == self.bg && x.Batch == self.batch{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.division == "" && self.circle == "" && self.zone == "" && self.bg == "" && self.batch == ""{
+                if x.Designation == self.designation{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.division == "" && self.circle == "" && self.designation == "" && self.bg == "" && self.batch == ""{
+                if x.Zone == self.zone{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.division == "" && self.circle == "" && self.designation == "" && self.batch == ""{
+                if x.Zone == self.zone && x.Blood == self.bg{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.division == "" && self.circle == "" && self.designation == "" && self.bg == ""{
+                if x.Zone == self.zone && x.Batch == self.batch{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.division == "" && self.designation == "" && self.batch == ""{
+                if x.Zone == self.zone && x.Blood == self.bg && self.circle == x.Circle{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.division == ""  && self.designation == "" && self.bg == ""{
+                if x.Zone == self.zone && x.Batch == self.batch && self.circle == x.Circle{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.designation == "" && self.batch == ""{
+                if x.Zone == self.zone && x.Blood == self.bg && self.circle == x.Circle && self.division == x.Division{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.designation == "" && self.bg == ""{
+                if x.Zone == self.zone && x.Batch == self.batch && self.circle == x.Circle && self.division == x.Division{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.designation == "" {
+                if x.Zone == self.zone && self.batch == x.Batch && x.Blood == self.bg && self.circle == x.Circle && self.division == x.Division{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.designation == ""{
+                if x.Zone == self.zone && self.bg == x.Blood && x.Batch == self.batch && self.circle == x.Circle && self.division == x.Division{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.designation == "" && self.division == ""{
+                if x.Zone == self.zone && self.batch == x.Batch && x.Blood == self.bg && self.circle == x.Circle {
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.designation == "" && self.division == ""{
+                if x.Zone == self.zone && self.bg == x.Blood && x.Batch == self.batch && self.circle == x.Circle{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.division == "" && self.circle == "" && self.designation == "" {
+                if x.Zone == self.zone && x.Blood == self.bg && self.batch == x.Batch{
+                    tmpOfficers.append(x)
+                }
+            }
+            if self.division == "" && self.circle == "" && self.bg == "" && self.batch == "" {
+                if x.Designation == self.designation && x.Zone == self.zone{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.division == "" && self.designation == "" && self.bg == "" && self.batch == "" {
+                if x.Circle == self.circle && x.Zone == self.zone{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.division == "" && self.bg == "" && self.batch == ""{
+                if x.Designation == self.designation && x.Zone == self.zone && self.circle == x.Circle {
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.designation == "" && self.bg == "" && self.batch == ""{
+                if x.Division == self.division && x.Zone == self.zone && self.circle == x.Circle {
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.bg == "" && self.batch == ""{
+                if x.Designation == self.designation && x.Zone == self.zone && self.circle == x.Circle && self.division == x.Division{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.bg == ""{
+                if x.Designation == self.designation && x.Zone == self.zone && self.circle == x.Circle && self.division == x.Division && self.batch == x.Batch{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                }
+            }
+            if self.batch == ""{
+                if x.Designation == self.designation && x.Zone == self.zone && self.circle == x.Circle && self.division == x.Division && self.bg == x.Blood{
+                    if !tmpOfficers.contains(x){
+                        tmpOfficers.append(x)
+                    }
+                    
+                }
+            }else {
+                if x.Designation == self.designation && x.Zone == self.zone && self.circle == x.Circle && self.division == x.Division && self.bg == x.Blood && self.batch == x.Batch{
+                    if !tmpOfficers.contains(x){
+                    tmpOfficers.append(x)
+                    }
+                }
+            }
+        }
+        if tmpOfficers.count == 0{
+            notFound.text = "No data found"
+            notFound.isHidden = false
+        }else{
+            notFound.isHidden = true
         }
         
         self.tablebiew.reloadData()
@@ -102,36 +313,35 @@ class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITa
         if let officers = UserDefaults.standard.object(forKey: "Officer") as? Data{
             if let officer_array = NSKeyedUnarchiver.unarchiveObject(with: officers) as? [Officer]{
                 self.officers = officer_array
-                self.tmpOfficers = officer_array
+//                self.tmpOfficers = officer_array
             }
         }
     }
     
     func getBatches(){
+//        batches.append(" Select Batch")
+
         for officer in self.officers{
             if !batches.contains(officer.Batch){
-                batches.append(officer.Batch)
+                if officer.Batch != "1981" && officer.Batch != "Staff" && officer.Batch != "Guest" && !batches.contains(officer.Batch) && !officer.Batch.isEmpty && officer.Batch != ""{
+                    batches.append(officer.Batch)
+                }
             }
         }
+//        batches.sort()
+
     }
     
     func getBgs(){
-        for officer in self.officers{
-            if !bloods.contains(officer.Blood){
-                bloods.append(officer.Blood)
-            }
-        }
+        bloods = ["Select Blood Group", "A+","A-","AB+","AB-","B+","B-","O+","O-"]
     }
     
     func getDesignations(){
-        for officer in self.officers{
-            if !designations.contains(officer.Designation){
-                designations.append(officer.Designation)
-            }
-        }
+        designations = ["Select Designation","Chief Engineer", "Additional Chief Engineer", "Superintending Engineer", "Executive Engineer", "Sub-Divisional Engineer", "Assistant Engineer"]
     }
     
     func getZone(){
+        zones.append("Select Zone")
         if let officers = UserDefaults.standard.object(forKey: "Zone") as? Data{
             if let officer_array = NSKeyedUnarchiver.unarchiveObject(with: officers) as? [Zone]{
                 for zone in officer_array{
@@ -142,11 +352,13 @@ class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITa
     }
     
     func getCircles(){
+        circleBtn.setTitle("Select Circle", for: .normal)
         circles.removeAll()
+        circles.append("Select Circle")
         if let officers = UserDefaults.standard.object(forKey: "Circle") as? Data{
             if let officer_array = NSKeyedUnarchiver.unarchiveObject(with: officers) as? [Circle]{
                 for circle in officer_array{
-                    if circle.Circle_Zone == self.zone{
+                    if circle.Circle_Zone == self.zone && !circles.contains(circle.Circle_Name){
                         self.circles.append(circle.Circle_Name)
                     }
                 }
@@ -155,11 +367,13 @@ class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITa
     }
     
     func getDivisions(){
+        divisionBtn.setTitle("Select Division", for: .normal)
         divisions.removeAll()
+        divisions.append("Select Division")
         if let officers = UserDefaults.standard.object(forKey: "Division") as? Data{
             if let officer_array = NSKeyedUnarchiver.unarchiveObject(with: officers) as? [Division]{
                 for division in officer_array{
-                    if division.Division_Circle == self.circle{
+                    if division.Division_Circle == self.circle && !divisions.contains(division.Division_Name){
                         print(division.Division_Name)
                         self.divisions.append(division.Division_Name)
                     }
@@ -217,28 +431,50 @@ class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITa
     }
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        
+        self.tmpOfficers = self.officers
         if pickerView.tag == 1{
             
             self.designation = designations[row]
             designationBtn.setTitle(self.designation, for: .normal)
             getZone()
             //                self.designationPicker.reloadComponent(1)
+            if row == 0{
+                self.designation = ""
+            }
         }else if pickerView.tag == 2{
+            
             self.zone = zones[row]
             zoneBtn.setTitle(self.zone, for: .normal)
+            self.division = ""
+            divisionBtn.setTitle("Select division", for: .normal)
+            self.circle = ""
+            circleBtn.setTitle("Select Circle", for: .normal)
             getCircles()
+            getDivisions()
             //                self.zonePicker.reloadComponent(0)
+            if row == 0{
+                self.zone = ""
+            }
         }else if pickerView.tag == 3{
+            
             if circles.count > 0{
                 self.circle = circles[row]
                 circleBtn.setTitle(self.circle, for: .normal)
+                self.division = ""
+                divisionBtn.setTitle("Select division", for: .normal)
                 getDivisions()
                 //                self.zonePicker.reloadComponent(1)
             }else{
                 self.circle = ""
-                circleBtn.setTitle("Select zone", for: .normal)
+                circleBtn.setTitle("Select Circle", for: .normal)
+            }
+            if row == 0{
+                self.circle = ""
+                self.division = ""
             }
         }else if pickerView.tag == 4{
+            
             if divisions.count > 0{
                 self.division = divisions[row]
                 divisionBtn.setTitle(self.division, for: .normal)
@@ -246,7 +482,11 @@ class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITa
                 self.division = ""
                 divisionBtn.setTitle("Select division", for: .normal)
             }
+            if row == 0{
+                self.division = ""
+            }
         }else if pickerView.tag == 5{
+            
             if batches.count > 0{
                 self.batch = batches[row]
                 batchBtn.setTitle(self.batch, for: .normal)
@@ -254,7 +494,11 @@ class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITa
                 self.batch = ""
                 batchBtn.setTitle("Select Batch", for: .normal)
             }
+            if row == 0{
+                self.batch = ""
+            }
         }else if pickerView.tag == 6{
+            
             if bloods.count > 0{
                 self.bg = bloods[row]
                 bgBtn.setTitle(self.bg, for: .normal)
@@ -262,34 +506,132 @@ class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITa
                 self.bg = ""
                 bgBtn.setTitle("Select Blood Group", for: .normal)
             }
+            if row == 0{
+                self.bg = ""
+            }
         }
         
-        self.alert.dismiss(animated: true, completion: nil)
-        reloadTableData()
+      
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView {
+        var pickerLabel: UILabel? = (view as? UILabel)
+        if pickerLabel == nil {
+            pickerLabel = UILabel()
+            pickerLabel?.font = UIFont(name: "Arial", size: 15)
+            pickerLabel?.textAlignment = .left
+        }
+        if pickerView.tag == 1{
+            pickerLabel?.text = designations[row]
+        }else if pickerView.tag == 2{
+            pickerLabel?.text = zones[row]
+        }else if(pickerView.tag == 3){
+            pickerLabel?.text = circles[row]
+        }else if(pickerView.tag == 4){
+            pickerLabel?.text = divisions[row]
+        }else if(pickerView.tag == 5){
+            pickerLabel?.text = batches[row]
+        }else if(pickerView.tag == 6){
+            pickerLabel?.text = bloods[row]
+        }
+        
+        
+        pickerLabel?.textColor = UIColor.blue
+        
+        return pickerLabel!
     }
     
     
     
-    func showPickerInActionSheet(title: String, tag: Int) -> UIAlertController{
+    func showPickerInActionSheet(title: String, tag: Int, btn: UIButton,value: String) -> UIAlertController{
         
         let title = title
         let message = "";
-        let alert = UIAlertController(title: title, message: message, preferredStyle: UIAlertControllerStyle.actionSheet);
+        let alert = UIAlertController(title: title, message: message, preferredStyle: UIAlertControllerStyle.alert);
         alert.isModalInPopover = false;
         
+        var tmpvalue = btn.titleLabel?.text
+        var valueText = value
         
-        let pickerFrame: CGRect = CGRect(x: 10, y: 10, width: 270, height: 200);
+        let pickerFrame: CGRect = CGRect(x: 10, y: 10, width: 270, height: 180);
         
         
         let mpicker: UIPickerView = UIPickerView(frame: pickerFrame);
         mpicker.tag = tag
+        
         mpicker.delegate = self
         mpicker.dataSource = self
         
+        if(tag == 1){
+            if designations.contains(self.designation){
+                mpicker.selectRow(designations.index(of: self.designation)!, inComponent: 0, animated: true)
+            }else{
+                mpicker.selectRow(0, inComponent: 0, animated: true)
+            }
+        }else if (tag == 2){
+            if zones.contains(self.zone){
+                mpicker.selectRow(zones.index(of: self.zone)!, inComponent: 0, animated: true)
+            }else{
+                mpicker.selectRow(0, inComponent: 0, animated: true)
+            }
+        }else if(tag == 3){
+            if(circles.count > 0 ){
+                if circles.contains(self.circle){
+                    mpicker.selectRow(circles.index(of: self.circle)!, inComponent: 0, animated: true)
+                }else{
+                    mpicker.selectRow(0, inComponent: 0, animated: true)
+                }
+            }
+        }else if (tag == 4){
+            if(divisions.count > 0){
+                if divisions.contains(self.division){
+                    mpicker.selectRow(divisions.index(of: self.division)!, inComponent: 0, animated: true)
+                }else{
+                    mpicker.selectRow(0, inComponent: 0, animated: true)
+                }
+            }
+        }else if (tag == 5){
+            if(batches.count > 0){
+                if batches.contains(self.batch){
+                    mpicker.selectRow(batches.index(of: self.batch)!, inComponent: 0, animated: true)
+                }else{
+                    mpicker.selectRow(0, inComponent: 0, animated: true)
+                }
+            }
+        }else if (tag == 6){
+            if(bloods.count > 0){
+                if bloods.contains(self.bg){
+                    mpicker.selectRow(bloods.index(of: self.bg)!, inComponent: 0, animated: true)
+                }else{
+                    mpicker.selectRow(0, inComponent: 0, animated: true)
+                }
+            }
+        }
+        alert.addAction(UIAlertAction(title: "Select", style: UIAlertActionStyle.default, handler: {(alert: UIAlertAction!) in
+            self.reloadTableData()
+        }))
+        alert.addAction(UIAlertAction(title: "Close", style: UIAlertActionStyle.default, handler: {(alert: UIAlertAction!) in
+            btn.setTitle(tmpvalue, for: .normal)
+            
+            if tag == 1{
+                self.designation = valueText
+            }else if tag == 2{
+                self.zone = valueText
+            }else if tag == 3{
+                self.circle = valueText
+            }else if tag == 4{
+                self.division = valueText
+            }else if tag == 5{
+                self.batch = valueText
+            }else if tag == 6{
+                self.bg = valueText
+            }
+            self.alert.dismiss(animated: true, completion: nil)
+        }))
         
         //Add the picker to the alert controller
         alert.view.addSubview(mpicker);
-        var height:NSLayoutConstraint = NSLayoutConstraint(item: alert.view, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1, constant: self.view.frame.height * 0.30)
+        let height:NSLayoutConstraint = NSLayoutConstraint(item: alert.view, attribute: NSLayoutAttribute.height, relatedBy: NSLayoutRelation.equal, toItem: nil, attribute: NSLayoutAttribute.notAnAttribute, multiplier: 1, constant: self.view.frame.height * 0.40)
         
         alert.view.addConstraint(height)
         self.present(alert, animated: true, completion: nil);
@@ -299,7 +641,7 @@ class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITa
     
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let ID  = self.officers[indexPath.row].userId
+        let ID  = self.tmpOfficers[indexPath.row].userId
         
         UserDefaults.standard.set(ID, forKey: "ID")
         UserDefaults.standard.synchronize()
@@ -313,15 +655,22 @@ class UserPhonebookViewController: UIViewController, UITableViewDataSource, UITa
             as? CustomCell{
             var img: UIImage!
             let officer = tmpOfficers[indexPath.row]
-            
-            let imgUrl = NSURL(string: officer.Image)!
-            
-            if let data = NSData(contentsOf: imgUrl as URL){
-                img = UIImage(data: data as Data)
+           
+            var val: String!
+            if !officer.Division.isEmpty{
+                val = officer.Division
+            }else if !officer.Circle.isEmpty{
+                val = officer.Circle
             }else{
-                img = UIImage(named:"joker")
+                val = officer.Zone
             }
-            cell.configureCell(image: img, name: officer.Name, zone: officer.Zone, circle: officer.Designation)
+            let url = officer.ImageUrl as String
+            if url != "" && url != nil && !url.contains("\n"){
+                cell.mainImg.downloadImageFrom(link: url, contentMode: UIViewContentMode.scaleAspectFit)  //set your image from link array.
+            }else{
+                cell.mainImg.image = UIImage(named: "man")
+            }
+            cell.configureCell( name: officer.Name, zone: val, circle: officer.Designation)
             return cell
         }else{
             return CustomCell()

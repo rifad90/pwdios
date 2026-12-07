@@ -21,11 +21,15 @@ class CustomCell: UITableViewCell {
         // Initialization code
     }
 
-    func configureCell(image:UIImage,name: String,zone:String,circle: String ){
-        mainImg.image = image
+    func configureCell(name: String,zone:String,circle: String ){
+//        mainImg.image = image
         mainName.text = name
         mainZone.text = zone
         mainCircle.text = circle
     }
+    
+    
 
 }
+
+

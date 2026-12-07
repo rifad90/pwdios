@@ -10,6 +10,16 @@ import UIKit
 
 class OfficerDetailsViewController: UIViewController {
     
+    @IBOutlet weak var emailBtn: UIButton!
+    @IBOutlet weak var callOffiMob: UIButton!
+    
+    @IBOutlet weak var callPersonal: UIButton!
+    @IBOutlet weak var batchLbl: UILabel!
+    @IBOutlet weak var bloodLbl: UILabel!
+    @IBOutlet weak var homeDistLbl: UILabel!
+    
+    var officer: Officer!
+    @IBOutlet weak var callOfficial: UIButton!
     var ID = ""
     @IBOutlet weak var nameLbl: UILabel!
     @IBOutlet weak var offemailLbl: UILabel!
@@ -24,6 +34,34 @@ class OfficerDetailsViewController: UIViewController {
     @IBOutlet weak var divisionLbl: UILabel!
     @IBOutlet weak var subDivisionLbl: UILabel!
     @IBOutlet weak var img: UIImageView!
+    @IBOutlet weak var homedisView: UIView!
+    
+    @IBOutlet weak var batchViewer: UIView!
+    @IBOutlet weak var bloodView: UIView!
+    
+    
+    @IBAction func sendEmail(_ sender: UIButton) {
+        sendEmail(address: officer.OfficialEmail)
+    }
+    
+    @IBAction func callOffice(_ sender: Any) {
+        if officer.OffcialNumber != nil && !officer.OffcialNumber.isEmpty{
+            call(number: String(describing: String(officer.OffcialNumber)))
+        }
+    }
+    
+    @IBAction func callMobile(_ sender: Any) {
+        if officer.OfficialMobileNumber != nil && !officer.OfficialMobileNumber.isEmpty{
+            print("calling")
+            call(number: String(describing: String(officer.OfficialMobileNumber)))
+        }
+    }
+    
+    @IBAction func callPersonal(_ sender: Any) {
+        if officer.PersonalMobile != nil && !officer.PersonalMobile.isEmpty{
+            call(number: String(describing: String(officer.PersonalMobile)))
+        }
+    }
     
     @IBOutlet weak var saveBtn: UIButton!
     @IBAction func save(_ sender: Any) {
@@ -47,10 +85,11 @@ class OfficerDetailsViewController: UIViewController {
         dismiss(animated: true, completion: nil)
     }
     @IBOutlet weak var logoutBtn: UIButton!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         ID = (UserDefaults.standard.object(forKey: "ID") as? String)!
-        var userId = (UserDefaults.standard.object(forKey: "userId") as? String)!
+//        var userId = (UserDefaults.standard.object(forKey: "userId") as? String)!
         let isLoggedIn = UserDefaults.standard.bool(forKey: "isLoggedIn")
         if !isLoggedIn{
             self.logoutBtn.isHidden = true
@@ -60,18 +99,38 @@ class OfficerDetailsViewController: UIViewController {
         if !edit{
             editBtn.isHidden = true
             
+        }else{
+            
+            callOffiMob.isHidden = true
+            callOfficial.isHidden = true
+            callPersonal.isHidden = true
+            emailBtn.isHidden = true
         }
-        UserDefaults.standard.set(false, forKey: "edit")
-        UserDefaults.standard.synchronize()
+        
+        let type = UserDefaults.standard.string(forKey: "type")
+        print("type ",type)
+        if type == "viewer"{
+            batchViewer.isHidden = true
+            homedisView.isHidden = true
+            bloodView.isHidden = true
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         ID = (UserDefaults.standard.object(forKey: "ID") as? String)!
-        if ID.isEmpty{
+        if ID.isEmpty || ID == ""{
+            print("id ",ID)
             ID = (UserDefaults.standard.object(forKey: "userId") as? String)!
+            print("userid ",ID)
+
+            officer = getOfficerByNumber(number: ID) as Officer
+        }else{
+            print("iuhi ",ID)
+
+            officer = getOfficerByID(id: ID) as Officer
         }
-        let officer = getOfficerByID(id: ID) as Officer!
+        
         setValueToLbl(officer: officer!)
     }
     
@@ -83,39 +142,61 @@ class OfficerDetailsViewController: UIViewController {
     func setValueToLbl(officer: Officer){
         var img: UIImage!
         
-        let imgUrl = NSURL(string: officer.Image)!
         
-        if let data = NSData(contentsOf: imgUrl as URL){
-            img = UIImage(data: data as Data)
+        let url = officer.ImageUrl as String
+        print("image sdfsdfs" , url)
+        if url != "" && url != nil && !url.contains("\n"){
+            self.img.downloadImageFrom(link: url, contentMode: UIViewContentMode.scaleAspectFit)  //set your image from link array.
+            print("its insdfsd")
         }else{
-            img = UIImage(named:"joker")
+            print("its else")
+
+            self.img.image = UIImage(named: "man")
         }
+        
         self.img.image = img
         nameLbl.text = officer.Name
         offemailLbl.text = officer.OfficialEmail
         faxLbl.text = officer.Fax
+        print("official number",officer.OffcialNumber)
         OffnoLbl.text = officer.OffcialNumber
         offMobileLbl.text = officer.OfficialMobileNumber
-        pNumLbl.text = officer.PersonalEmail
+        pNumLbl.text = officer.PersonalNumberOfficel
         subCdrLbl.text = officer.Sub_cadre
         designationLbl.text = officer.Designation
         zoneLbl.text = officer.Zone
         circleLbl.text = officer.Circle
         divisionLbl.text = officer.Division
         subDivisionLbl.text = officer.Sub_division
+        batchLbl.text = officer.Batch
+        bloodLbl.text = officer.Blood
+        homeDistLbl.text = officer.HomeDistrict
         
     }
     
     func getOfficerByID(id: String)->Officer{
         
-        print("next"+id)
         
         var off: Officer! = nil
         if let officers = UserDefaults.standard.object(forKey: "Officer") as? Data{
             if let officer_array = NSKeyedUnarchiver.unarchiveObject(with: officers) as? [Officer]{
                 for officer in officer_array{
-//                    print(officer.userId)
                     if id == officer.userId{
+                        off = officer
+                    }
+                }
+            }
+        }
+        return off
+    }
+    
+    func getOfficerByNumber(number: String)->Officer{
+        
+        var off: Officer! = nil
+        if let officers = UserDefaults.standard.object(forKey: "Officer") as? Data{
+            if let officer_array = NSKeyedUnarchiver.unarchiveObject(with: officers) as? [Officer]{
+                for officer in officer_array{
+                    if number == officer.OffcialNumber || number ==  officer.PersonalNumberOfficel || number == officer.PersonalMobile || number == officer.OfficialMobileNumber {
                         off = officer
                     }
                 }
@@ -133,5 +214,20 @@ class OfficerDetailsViewController: UIViewController {
         dismiss(animated: true, completion: nil)
     }
     
+    func call(number: String){
+        let num = String(number)
+        print(num)
+        if let url = URL(string: "tel://\(String(num))") {
+//            if #available(iOS 10, *) {
+                UIApplication.shared.open(url)
+            
+        }
+    }
+    
+    func sendEmail(address: String){
+        if let url = URL(string: "mailto:\(address)") {
+            UIApplication.shared.open(url)
+        }
+    }
 
 }
